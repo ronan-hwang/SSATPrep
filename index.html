@@ -745,6 +745,502 @@ window.READING_BANK = [
 
 </script>
 <script>
+// 10 more problems and 5 backup problems for each math day, in the same order as MATH.
+// First choice is the right answer: the page shuffles the choices.
+window.MATH_MORE = [
+{probs:[
+ ["5/6 − 1/4 =",["7/12","4/10","1/2","2/3","5/12"],"10/12 − 3/12 = 7/12."],
+ ["3/7 × 14/9 =",["2/3","17/16","3/2","6/7","1/3"],"Cancel: (3 × 14)/(7 × 9) = 42/63 = 2/3."],
+ ["5/6 ÷ 10/9 =",["3/4","25/27","4/3","1/2","5/9"],"5/6 × 9/10 = 45/60 = 3/4."],
+ ["3 1/4 − 1 2/3 =",["1 7/12","2 1/12","1 5/12","2 7/12","1 1/2"],"13/4 − 5/3 = 39/12 − 20/12 = 19/12 = 1 7/12."],
+ ["17/5 written as a mixed number is",["3 2/5","2 2/5","3 1/5","3 3/5","5 2/3"],"5 goes into 17 three times with 2 left: 3 2/5."],
+ ["Which fraction is between 1/3 and 1/2?",["2/5","1/4","3/5","2/3","1/5"],"2/5 = 0.4, which is between 0.333 and 0.5."],
+ ["Leo ate 3/8 of a pizza and then 1/4 more. What fraction of the pizza did he eat?",["5/8","4/12","1/3","3/4","4/8"],"3/8 + 2/8 = 5/8."],
+ ["A 12-foot rope is cut into pieces 3/4 of a foot long. How many pieces are there?",["16","9","12","15","18"],"12 ÷ 3/4 = 12 × 4/3 = 16."],
+ ["What is 3/4 of 48?",["36","12","64","32","44"],"48 ÷ 4 = 12, and 12 × 3 = 36."],
+ ["2/3 of a class of 27 students are girls. How many are boys?",["9","18","12","6","15"],"Girls = 18, so boys = 27 − 18 = 9."]],
+ extra:[
+ ["1/3 + 1/6 =",["1/2","2/9","1/9","2/3","1/3"],"2/6 + 1/6 = 3/6 = 1/2."],
+ ["4/5 × 5/8 =",["1/2","9/13","20/13","2/5","32/25"],"20/40 = 1/2."],
+ ["2 ÷ 1/4 =",["8","1/2","2 1/4","4","6"],"2 × 4 = 8."],
+ ["Which fraction is the smallest?",["2/5","3/7","4/9","5/11","1/2"],"As decimals: 0.4, 0.429, 0.444, 0.455, 0.5."],
+ ["What is 1/2 of 3/4 of 32?",["12","24","16","8","6"],"3/4 of 32 = 24, and half of 24 = 12."]]},
+{probs:[
+ ["1.2 × 0.5 =",["0.6","6","0.06","1.7","0.7"],"12 × 5 = 60, with two decimal places: 0.60."],
+ ["7.2 ÷ 0.8 =",["9","0.9","90","8","5.76"],"Move both decimals: 72 ÷ 8 = 9."],
+ ["What is 25% of 64?",["16","25","32","8","12"],"25% is 1/4, and 64 ÷ 4 = 16."],
+ ["18 is what percent of 60?",["30%","18%","42%","33%","3%"],"18 ÷ 60 = 0.3 = 30%."],
+ ["A price drops from $80 to $60. What is the percent decrease?",["25%","20%","33%","75%","60%"],"Change 20 ÷ original 80 = 0.25."],
+ ["0.45 written as a fraction in lowest terms is",["9/20","45/10","4/5","9/10","1/45"],"45/100 = 9/20."],
+ ["Which number is the greatest?",["0.505","0.5","0.499","0.48","0.45"],"Compare place by place: 0.505 > 0.500."],
+ ["A meal costs $40 and the tip is 15%. What is the total with tip?",["$46","$6","$41.50","$45","$55"],"15% of 40 = 6, and 40 + 6 = 46."],
+ ["What is 125% of 40?",["50","45","5","165","32"],"1.25 × 40 = 50."],
+ ["3.6 − 1.85 =",["1.75","2.25","1.85","2.75","1.65"],"3.60 − 1.85 = 1.75."]],
+ extra:[
+ ["What is 20% of 45?",["9","4.5","20","25","90"],"0.2 × 45 = 9."],
+ ["0.07 written as a percent is",["7%","0.7%","70%","0.07%","700%"],"Multiply by 100: 7%."],
+ ["2.4 × 100 =",["240","24","2,400","0.024","2.04"],"Move the decimal two places right."],
+ ["30 is 60% of what number?",["50","18","90","48","36"],"30 ÷ 0.6 = 50."],
+ ["1/8 written as a percent is",["12.5%","8%","18%","0.125%","80%"],"1 ÷ 8 = 0.125 = 12.5%."]]},
+{probs:[
+ ["The ratio of red to green apples in a basket is 3:4. There are 28 apples. How many are red?",["12","16","21","7","3"],"7 parts, 28 ÷ 7 = 4, red = 3 × 4 = 12."],
+ ["5 notebooks cost $7.50. At this rate, how much do 8 notebooks cost?",["$12.00","$9.00","$10.50","$13.50","$15.00"],"One costs $1.50, so 8 cost $12.00."],
+ ["A train travels 240 miles at 60 miles per hour. How many hours does it take?",["4 hours","3 hours","5 hours","6 hours","180 hours"],"240 ÷ 60 = 4."],
+ ["If 2/5 = x/35, what is x?",["14","7","10","17.5","21"],"35 ÷ 5 = 7, and 2 × 7 = 14."],
+ ["A recipe uses 3 cups of flour for 12 muffins. How many cups are needed for 20 muffins?",["5","4","6","7","8"],"1/4 cup per muffin, and 20 × 1/4 = 5."],
+ ["A school has 1 teacher for every 15 students. There are 450 students. How many teachers are there?",["30","15","45","300","25"],"450 ÷ 15 = 30."],
+ ["Ana runs 5 km in 25 minutes. At this pace, how long does 8 km take?",["40 minutes","35 minutes","45 minutes","50 minutes","32 minutes"],"5 minutes per km, and 8 × 5 = 40."],
+ ["Which ratio is equal to 6:9?",["2:3","3:2","6:3","9:6","1:3"],"Divide both by 3."],
+ ["A car uses 3 gallons of gas every 90 miles. How far can it go on 7 gallons?",["210 miles","180 miles","240 miles","270 miles","630 miles"],"30 miles per gallon, and 7 × 30 = 210."],
+ ["Jo earns $12 an hour. How many hours must she work to earn $210?",["17.5","15","18","20","16"],"210 ÷ 12 = 17.5."]],
+ extra:[
+ ["A team's wins and losses are in a 3:2 ratio. It played 25 games. How many did it win?",["15","10","12","18","20"],"5 parts, 25 ÷ 5 = 5, wins = 3 × 5 = 15."],
+ ["2 cakes need 6 eggs. How many eggs do 7 cakes need?",["21","14","18","24","42"],"3 eggs per cake, and 7 × 3 = 21."],
+ ["A car goes 45 miles in 45 minutes. What is its speed in miles per hour?",["60","45","1","30","90"],"45 minutes is 3/4 of an hour, and 45 ÷ 3/4 = 60."],
+ ["If x/8 = 15/24, what is x?",["5","3","8","10","6"],"15/24 = 5/8."],
+ ["Pens are 3 for $4. How much do 12 pens cost?",["$16","$12","$36","$48","$9"],"12 is 4 groups of 3, and 4 × 4 = 16."]]},
+{probs:[
+ ["Which number is NOT a factor of 48?",["18","6","8","12","16"],"48 ÷ 18 is not a whole number."],
+ ["What is the greatest common factor of 36 and 54?",["18","6","9","12","27"],"36 = 18 × 2 and 54 = 18 × 3."],
+ ["What is the least common multiple of 9 and 12?",["36","3","72","108","21"],"Multiples of 12: 12, 24, 36. 36 is a multiple of 9."],
+ ["Which number is divisible by 4?",["316","314","322","330","342"],"Its last two digits, 16, are a multiple of 4."],
+ ["How many prime numbers are less than 20?",["8","7","9","10","6"],"2, 3, 5, 7, 11, 13, 17, 19."],
+ ["What is the remainder when 100 is divided by 7?",["2","1","3","4","5"],"7 × 14 = 98, and 100 − 98 = 2."],
+ ["What is the prime factorization of 60?",["2² × 3 × 5","2 × 3 × 10","2 × 30","4 × 15","2³ × 5"],"60 = 2 × 2 × 3 × 5, all primes."],
+ ["If n is an even number, which must be odd?",["n + 1","n + 2","2n","3n","n × n"],"Even + 1 is always odd."],
+ ["What is the smallest prime number greater than 30?",["31","33","37","39","32"],"31 has no factors but 1 and 31."],
+ ["24 students are split into equal groups. Each group has more than 1 and fewer than 24 students. How many different group sizes are possible?",["6","4","5","8","7"],"Factors of 24 other than 1 and 24: 2, 3, 4, 6, 8, 12."]],
+ extra:[
+ ["What is the greatest common factor of 15 and 25?",["5","3","15","25","75"],"5 divides both, and nothing larger does."],
+ ["What is the least common multiple of 5 and 7?",["35","12","1","70","2"],"5 and 7 share no factors, so multiply them."],
+ ["Which number is prime?",["41","51","57","49","39"],"51 = 3 × 17, 57 = 3 × 19, 49 = 7 × 7, 39 = 3 × 13."],
+ ["What is the remainder when 58 is divided by 9?",["4","3","5","6","2"],"9 × 6 = 54, and 58 − 54 = 4."],
+ ["How many factors does 20 have?",["6","4","5","7","8"],"1, 2, 4, 5, 10, 20."]]},
+{probs:[
+ ["6 + 18 ÷ 3 =",["12","8","9","24","3"],"Divide first: 18 ÷ 3 = 6, then 6 + 6."],
+ ["(4 + 2) × 3² =",["54","324","22","36","18"],"6 × 9 = 54."],
+ ["−7 − 5 =",["−12","−2","2","12","35"],"Going 5 further below −7 gives −12."],
+ ["(−24) ÷ (−6) =",["4","−4","−18","30","1/4"],"Negative ÷ negative is positive."],
+ ["3² × 2³ =",["72","36","48","17","30"],"9 × 8 = 72."],
+ ["√144 + √25 =",["17","13","11","169","60"],"12 + 5 = 17."],
+ ["5 − 3 × (2 − 6) =",["17","−7","8","−17","7"],"2 − 6 = −4, 3 × −4 = −12, and 5 − (−12) = 17."],
+ ["Which has the greatest value?",["(−3)²","−3²","(−2)³","2³","3 × 2"],"(−3)² = 9, −3² = −9, (−2)³ = −8, 2³ = 8, 3 × 2 = 6."],
+ ["A diver at −30 feet rises 12 feet, then dives 8 feet deeper. Where is the diver now?",["−26 feet","−34 feet","−10 feet","−50 feet","−18 feet"],"−30 + 12 − 8 = −26."],
+ ["If x = 3, what is 2x² − x?",["15","33","9","12","30"],"2 × 9 − 3 = 15."]],
+ extra:[
+ ["4 + 6 × 2 − 1 =",["15","19","9","13","11"],"6 × 2 = 12, then 4 + 12 − 1 = 15."],
+ ["(−8) + (−5) =",["−13","−3","3","13","40"],"Two negatives add to a bigger negative."],
+ ["10 − (−6) =",["16","4","−4","−16","60"],"Subtracting a negative is adding: 10 + 6."],
+ ["5² − 2⁴ =",["9","1","41","6","18"],"25 − 16 = 9."],
+ ["36 ÷ (2 + 4) × 3 =",["18","2","54","6","12"],"36 ÷ 6 = 6, and 6 × 3 = 18."]]},
+{probs:[
+ ["If x − 12 = 30, then x =",["42","18","2.5","360","32"],"30 + 12 = 42."],
+ ["If 7x = 63, then x =",["9","7","56","441","8"],"63 ÷ 7 = 9."],
+ ["If 3x + 4 = 25, then x =",["7","9","29/3","21","8"],"3x = 21, x = 7."],
+ ["If 6 − x = 2, then x =",["4","−4","8","3","−8"],"6 − 4 = 2."],
+ ["If x/4 − 2 = 3, then x =",["20","4","1.25","5","10"],"x/4 = 5, x = 20."],
+ ["If 4(x + 1) = 28, then x =",["6","7","5","27/4","8"],"x + 1 = 7, x = 6."],
+ ["If 9x − 4 = 5x + 12, then x =",["4","2","8","16","2/7"],"4x = 16, x = 4."],
+ ["If 5n = 40, what is 3n?",["24","8","15","120","35"],"n = 8, so 3n = 24."],
+ ["Which value of y makes 2y + 1 < 9 true?",["3","4","5","6","8"],"2y < 8 means y < 4."],
+ ["If a △ b means a² − b, what is 4 △ 6?",["10","2","22","−2","16"],"16 − 6 = 10."]],
+ extra:[
+ ["If x + 15 = 8, then x =",["−7","7","23","−23","120"],"8 − 15 = −7."],
+ ["If 5x − 2 = 18, then x =",["4","3.2","5","20","16"],"5x = 20, x = 4."],
+ ["If x/5 = 6, then x =",["30","11","1.2","6/5","25"],"6 × 5 = 30."],
+ ["If 2(x − 3) = 10, then x =",["8","2","6.5","5","13"],"x − 3 = 5, x = 8."],
+ ["If 4x = 20, what is 2x + 1?",["11","5","9","21","41"],"x = 5, so 2 × 5 + 1 = 11."]]},
+{probs:[
+ ["Seven more than a number is 23. What is the number?",["16","30","3","161","15"],"n + 7 = 23, n = 16."],
+ ["Maria is twice as old as her brother. Their ages add to 27. How old is her brother?",["9","18","13.5","12","6"],"b + 2b = 27, b = 9."],
+ ["The average of 70, 80 and x is 80. What is x?",["90","80","85","70","240"],"Sum must be 240: 240 − 150 = 90."],
+ ["Pencils are 3 for $1. How much do 18 pencils cost?",["$6","$3","$18","$54","$9"],"18 is 6 groups of 3."],
+ ["Three consecutive whole numbers add to 63. What is the largest?",["22","21","20","23","63"],"n + n + 1 + n + 2 = 63, n = 20, largest = 22."],
+ ["A rectangle is 3 times as long as it is wide. Its perimeter is 48. How long is it?",["18","6","12","16","24"],"2(3w + w) = 48, w = 6, length = 18."],
+ ["A movie starts at 7:45 and lasts 2 hours 35 minutes. When does it end?",["10:20","9:50","10:10","9:20","10:30"],"7:45 + 2 hours = 9:45, plus 35 minutes = 10:20."],
+ ["A tank holds 50 liters and loses 3 liters an hour. After how many hours does it hold 23 liters?",["9","8","10","27","7"],"50 − 23 = 27 lost, and 27 ÷ 3 = 9."],
+ ["Ella has $5 more than Sam. Together they have $41. How much does Ella have?",["$23","$18","$20.50","$36","$46"],"s + (s + 5) = 41, s = 18, Ella = 23."],
+ ["A taxi charges $3 plus $2 per mile. A ride cost $19. How many miles was it?",["8","9.5","11","6","16"],"19 − 3 = 16, and 16 ÷ 2 = 8."]],
+ extra:[
+ ["A number is divided by 4, then 6 is added. The result is 10. What is the number?",["16","1","64","4","40"],"n/4 = 4, n = 16."],
+ ["What is the average of 8, 12 and 16?",["12","36","10","14","16"],"36 ÷ 3 = 12."],
+ ["Three friends split a $36 bill and a $6 tip equally. How much does each pay?",["$14","$12","$2","$42","$13"],"42 ÷ 3 = 14."],
+ ["Four more than 3 times a number is 31. What is the number?",["9","27","35/3","12","7"],"3n + 4 = 31, 3n = 27, n = 9."],
+ ["Jay saves $15 a week. How many weeks does it take to save $210?",["14","15","12","21","3,150"],"210 ÷ 15 = 14."]]},
+{probs:[
+ ["What angle is supplementary to 75°?",["105°","15°","75°","285°","95°"],"180 − 75 = 105."],
+ ["What angle is complementary to 62°?",["28°","118°","38°","62°","18°"],"90 − 62 = 28."],
+ ["A triangle has a 90° angle and a 25° angle. What is the third angle?",["65°","75°","115°","55°","25°"],"180 − 115 = 65."],
+ ["Three angles on a straight line are 50°, 70° and x°. What is x?",["60","70","180","240","50"],"180 − 120 = 60."],
+ ["Three angles around a point are 120°, 150° and x°. What is x?",["90","30","60","270","210"],"360 − 270 = 90."],
+ ["An isosceles triangle has two 65° angles. What is the third angle?",["50°","65°","115°","130°","25°"],"180 − 130 = 50."],
+ ["A right triangle has legs of 5 and 12. How long is the longest side?",["13","17","7","60","169"],"25 + 144 = 169, √169 = 13."],
+ ["Two parallel lines are crossed by another line. One of two alternate interior angles is 110°. What is the other?",["110°","70°","90°","180°","250°"],"Alternate interior angles are equal."],
+ ["What is the measure of each angle of a square?",["90°","45°","60°","180°","360°"],"A square has four right angles."],
+ ["A triangle's angles are x°, x° and 2x°. What is the largest angle?",["90°","45°","60°","120°","72°"],"4x = 180, x = 45, 2x = 90."]],
+ extra:[
+ ["What angle is supplementary to 90°?",["90°","0°","180°","45°","270°"],"180 − 90 = 90."],
+ ["A triangle has angles of 30° and 60°. What is the third angle?",["90°","60°","30°","120°","270°"],"180 − 90 = 90."],
+ ["What angle is complementary to 45°?",["45°","135°","55°","90°","35°"],"90 − 45 = 45."],
+ ["A right triangle has legs of 3 and 4. How long is the longest side?",["5","7","12","25","6"],"9 + 16 = 25, √25 = 5."],
+ ["A four-sided shape has angles of 80°, 100° and 90°. What is the fourth angle?",["90°","80°","100°","270°","70°"],"360 − 270 = 90."]]},
+{probs:[
+ ["A rectangle has an area of 48 and a width of 6. How long is it?",["8","42","288","12","54"],"48 ÷ 6 = 8."],
+ ["What is the perimeter of a rectangle 8 by 5?",["26","40","13","18","80"],"2 × 8 + 2 × 5 = 26."],
+ ["A triangle has a base of 8 and a height of 9. What is its area?",["36","72","17","34","18"],"1/2 × 8 × 9 = 36."],
+ ["A circle has a diameter of 10. What is its circumference?",["10π","25π","5π","100π","20π"],"Circumference = π × diameter."],
+ ["What is the volume of a box 3 by 4 by 6?",["72","13","144","26","36"],"3 × 4 × 6 = 72."],
+ ["A square has an area of 49. What is its perimeter?",["28","7","14","49","196"],"Side = 7, perimeter = 4 × 7 = 28."],
+ ["How many feet are in 4 yards?",["12","4","7","36","48"],"3 feet per yard, and 4 × 3 = 12."],
+ ["How many minutes are in 2.5 hours?",["150","250","125","120","90"],"2.5 × 60 = 150."],
+ ["How much greater is the area of a 10 by 4 rectangle than the area of a 6 by 6 square?",["4","40","36","76","0"],"40 − 36 = 4."],
+ ["What is the volume of a cube with sides of 3?",["27","9","18","54","81"],"3 × 3 × 3 = 27."]],
+ extra:[
+ ["What is the area of a rectangle 12 by 3?",["36","30","15","72","24"],"12 × 3 = 36."],
+ ["A triangle has a base of 6 and a height of 4. What is its area?",["12","24","10","20","6"],"1/2 × 6 × 4 = 12."],
+ ["What is the area of a circle with a radius of 3?",["9π","6π","3π","36π","18π"],"π × 3² = 9π."],
+ ["How many ounces are in 2 pounds?",["32","16","24","2","64"],"16 ounces per pound."],
+ ["What is the perimeter of a square with sides of 7?",["28","49","14","21","7"],"4 × 7 = 28."]]},
+{probs:[
+ ["What is the mean of 3, 5, 7, 9 and 11?",["7","5","9","35","6"],"35 ÷ 5 = 7."],
+ ["What is the median of 8, 2, 6 and 4?",["5","4","6","20","8"],"In order: 2, 4, 6, 8. The middle two average to 5."],
+ ["What is the mode of 1, 2, 2, 3, 3, 3, 4?",["3","2","4","2.57","1"],"3 appears most often."],
+ ["What is the range of 15, 22, 9 and 30?",["21","30","9","15","76"],"30 − 9 = 21."],
+ ["A bag has 4 red and 6 yellow marbles. What is the chance of picking red?",["2/5","4/6","3/5","1/4","1/10"],"4 out of 10 = 2/5."],
+ ["A fair die is rolled. What is the chance of an odd number?",["1/2","1/3","1/6","2/3","3/5"],"1, 3 or 5: 3 out of 6."],
+ ["Two coins are flipped. What is the chance of one head and one tail?",["1/2","1/4","1/3","3/4","1"],"HT or TH: 2 of the 4 outcomes."],
+ ["Test scores of 80, 90 and x have a mean of 85. What is x?",["85","80","90","95","255"],"Sum must be 255: 255 − 170 = 85."],
+ ["25% of 20 students play soccer. How many play soccer?",["5","4","8","15","25"],"20 ÷ 4 = 5."],
+ ["A spinner has 10 equal parts numbered 1 to 10. What is the chance of a multiple of 3?",["3/10","1/3","1/10","3/7","7/10"],"3, 6 and 9: 3 out of 10."]],
+ extra:[
+ ["What is the mean of 10, 20 and 30?",["20","60","15","30","25"],"60 ÷ 3 = 20."],
+ ["What is the median of 1, 9 and 4?",["4","9","1","14/3","5"],"In order: 1, 4, 9."],
+ ["What is the range of 6, 6 and 13?",["7","13","6","25","0"],"13 − 6 = 7."],
+ ["A bag has 2 blue, 3 red and 5 green marbles. What is the chance of NOT picking green?",["1/2","1/5","3/10","2/5","3/5"],"5 of the 10 are not green."],
+ ["A fair die is rolled. What is the chance of a number less than 3?",["1/3","1/2","1/6","2/3","5/6"],"1 or 2: 2 out of 6."]]},
+{probs:[
+ ["1/2 + 2/5 =",["9/10","3/7","3/10","1/5","7/10"],"5/10 + 4/10 = 9/10."],
+ ["What is 75% of 120?",["90","75","30","100","45"],"3/4 of 120 = 90."],
+ ["If 2x + 9 = 31, then x =",["11","20","22","9","15.5"],"2x = 22, x = 11."],
+ ["5 shirts cost $60. How much do 3 shirts cost?",["$36","$20","$12","$180","$40"],"$12 each, and 3 × 12 = 36."],
+ ["What is the greatest common factor of 28 and 42?",["14","7","2","84","28"],"28 = 14 × 2 and 42 = 14 × 3."],
+ ["(−4) × 3 + 20 =",["8","−32","32","68","−8"],"−12 + 20 = 8."],
+ ["What angle is complementary to 15°?",["75°","165°","85°","15°","65°"],"90 − 15 = 75."],
+ ["What is the area of a circle with a diameter of 8?",["16π","8π","64π","4π","32π"],"Radius 4, so π × 4² = 16π."],
+ ["What is the median of 5, 1, 8, 3 and 9?",["5","8","3","5.2","9"],"In order: 1, 3, 5, 8, 9."],
+ ["A $250 bike is 20% off. What is the sale price?",["$200","$50","$230","$225","$270"],"20% of 250 = 50, and 250 − 50 = 200."]],
+ extra:[
+ ["3/4 ÷ 1/2 =",["3/2","3/8","2/3","1/4","5/4"],"3/4 × 2 = 6/4 = 3/2."],
+ ["What is 40% of 30?",["12","4","18","7.5","1.2"],"0.4 × 30 = 12."],
+ ["If x/3 = 9, then x =",["27","3","12","6","9"],"9 × 3 = 27."],
+ ["What angle is supplementary to 40°?",["140°","50°","40°","320°","130°"],"180 − 40 = 140."],
+ ["What is the mean of 2, 4, 6 and 8?",["5","4","6","20","4.5"],"20 ÷ 4 = 5."]]}
+];
+
+</script>
+<script>
+// Reading days get a second passage. In the same order as READING.
+// aExtra: 4 more backup questions for the first passage. b: the second passage with 10 questions and 5 backups.
+// First choice is the right answer: the page shuffles the choices.
+window.READING_MORE = [
+{aExtra:[
+ ["Where does Nora sit after she finishes playing?",["next to her mother","on the piano bench","backstage","with her teacher","in the front row alone"],"Her mother squeezes her hand."],
+ ["The word \"rehearsed\" in paragraph 4 means",["practiced ahead of time","forgot","invented on the spot","watched someone else do","refused"],"She had practiced the bow."],
+ ["What helps Nora find her rhythm by the middle section?",["she stops thinking about the audience","the audience starts clapping","her teacher waves to her","she slows down to a stop","she looks at her mother"],"Paragraph 3."],
+ ["The story is told from the point of view of",["a narrator who knows Nora's thoughts","Nora's mother","Mr. Alvarez","someone in the audience","Nora, speaking as \"I\""],"It uses \"she\" but tells us what Nora thinks."]],
+ b:{title:"Butterflies in the stomach", kind:"Science",
+ text:["Almost everyone has felt it: a racing heart, sweaty hands and a fluttering stomach right before a speech, a game or a test. Scientists call this the stress response, and it is older than any stage or classroom.",
+ "When the brain senses a challenge, it signals the adrenal glands to release a hormone called adrenaline. Adrenaline speeds up the heart and breathing so that more oxygen reaches the muscles. Blood moves away from the stomach toward the arms and legs, which is one reason the stomach can feel strange. For early humans facing a wild animal, these changes helped them run or fight.",
+ "In modern life, the same response shows up when the danger is only a math test. That can feel unpleasant, but it is not all bad. Researchers have found that a moderate amount of stress can sharpen attention and improve performance. Too much, however, makes it harder to think clearly.",
+ "There are simple ways to keep the response in balance. Slow breathing, with the breath out longer than the breath in, signals the body to calm down. Preparing well also helps, because the brain sees a familiar task as less of a threat. Some studies even suggest that telling yourself \"I'm excited\" instead of \"I'm nervous\" can turn the same racing heart into energy."],
+ qs:[
+ ["The passage mainly explains",["what causes nervous feelings and how to manage them","why tests are unfair","how early humans hunted","how the stomach digests food","why speeches are difficult"],"It describes the stress response and ways to balance it."],
+ ["According to the passage, adrenaline",["speeds up the heart and breathing","slows the heart","makes people sleepy","helps the stomach digest","cools the body"],"Paragraph 2."],
+ ["Why can the stomach feel strange when someone is nervous?",["blood moves away from it toward the arms and legs","the person ate too much","adrenaline stays in the stomach","the heart stops briefly","the person is hungry"],"Paragraph 2."],
+ ["The author mentions early humans facing a wild animal to show",["why the stress response first developed","that people used to take tests","that animals feel stress","how to avoid wild animals","that adrenaline is dangerous"],"The changes helped them run or fight."],
+ ["According to paragraph 3, a moderate amount of stress can",["sharpen attention","cause illness every time","stop all thinking","make tests easier to write","make the heart stop"],"Paragraph 3."],
+ ["Which breathing pattern does the passage suggest?",["breathing out longer than breathing in","holding the breath","breathing in quickly through the mouth","breathing as fast as possible","not breathing deeply"],"Paragraph 4."],
+ ["Why does preparing well help, according to the passage?",["the brain sees a familiar task as less of a threat","it makes the test shorter","it removes adrenaline from the body","teachers grade it more kindly","it makes the heart beat faster"],"Paragraph 4."],
+ ["As used in paragraph 3, \"moderate\" most nearly means",["medium","extreme","tiny","sudden","harmful"],"Not too little and not too much."],
+ ["The author's attitude toward nervous feelings is best described as",["understanding and practical","fearful","dismissive","angry","amused"],"It explains them calmly and offers tips."],
+ ["Which sentence would Nora from \"The recital\" most likely find useful?",["Preparing well helps the brain see a task as familiar","Adrenaline sends blood to the stomach","Early humans faced wild animals","Stress is always harmful","Tests are older than stages"],"She had practiced for months, which helped her keep going."]],
+ extra:[
+ ["What do scientists call the racing heart and sweaty hands described in paragraph 1?",["the stress response","adrenaline poisoning","stage magic","the calm reflex","a fever"],"Paragraph 1."],
+ ["What releases adrenaline?",["the adrenal glands","the stomach","the lungs","the muscles","the heart"],"Paragraph 2."],
+ ["According to the passage, too much stress",["makes it harder to think clearly","always improves performance","has no effect","cures nervousness","slows the heart"],"Paragraph 3."],
+ ["What might saying \"I'm excited\" do, according to some studies?",["turn a racing heart into energy","stop the heart from racing","make the test easier","remove adrenaline","make the person sleepy"],"The last paragraph."],
+ ["The title \"Butterflies in the stomach\" refers to",["the fluttering feeling of being nervous","real insects","a science experiment","a stomach illness","a garden"],"It's a common phrase for nervousness."]]}},
+{aExtra:[
+ ["What colors are chromatophores usually, according to the passage?",["red, yellow, brown or black","blue and green","white only","purple and pink","gray"],"Paragraph 2."],
+ ["Which predators are named in the passage?",["sharks and eels","whales and seals","crabs and lobsters","birds and turtles","dolphins and squid"],"Paragraph 4."],
+ ["The word \"shimmering\" in paragraph 3 suggests the colors",["shine and flicker","are dull","are hidden","are dark","fade away"],"Shimmering means shining with a wavering light."],
+ ["Which question does the passage leave unanswered?",["how a colorblind animal matches colors so well","what chromatophores are","why octopuses hide","what papillae do","how fast color changes happen"],"The last paragraph calls it an open question."]],
+ b:{title:"The chameleon's signals", kind:"Science",
+ text:["Chameleons are famous for changing color, and many people believe they do it mainly to blend in. Scientists now know that the story is more complicated.",
+ "Much of a chameleon's color change is about communication. A male chameleon may turn bright and bold when it wants to warn another male away or attract a mate. A chameleon that loses a contest often turns dark and dull, as if waving a white flag. Color can also change with temperature: a chameleon may darken in the morning to soak up more heat from the sun, then lighten as it warms.",
+ "How do they do it? Under a chameleon's outer skin is a layer of cells packed with tiny crystals. When the chameleon relaxes or tenses its skin, the spacing between these crystals changes. Different spacing reflects different colors of light, so the skin can shift from green to yellow or orange.",
+ "Chameleons have other remarkable features as well. Each eye can move on its own, so a chameleon can look in two directions at once. When it spots an insect, it fires out a sticky tongue that can be longer than its own body.",
+ "So while camouflage helps, a chameleon's colors are often less a disguise than a message."],
+ qs:[
+ ["The main idea of the passage is that chameleons",["change color mostly to communicate and control temperature","change color only to hide","cannot really change color","are the fastest animals","change color only at night"],"The passage says the story is more than camouflage."],
+ ["According to the passage, a male chameleon may turn bright to",["warn other males away or attract a mate","hide from insects","cool down","sleep","copy the octopus"],"Paragraph 2."],
+ ["A chameleon that loses a contest often turns",["dark and dull","bright red","pure white","see-through","blue"],"Paragraph 2."],
+ ["The phrase \"as if waving a white flag\" suggests that the losing chameleon is",["giving up","attacking","hiding","celebrating","sleeping"],"A white flag is a sign of surrender."],
+ ["Why might a chameleon darken in the morning?",["to soak up more heat","to scare insects","to hide from the sun","to cool down","to sleep longer"],"Paragraph 2."],
+ ["According to paragraph 3, color changes happen when",["the spacing between tiny crystals changes","the chameleon eats certain insects","the chameleon sheds its skin","pigment sacs stretch like an octopus's","the weather turns cold"],"Different spacing reflects different light."],
+ ["Which feature lets a chameleon look in two directions at once?",["each eye moves on its own","it has four eyes","its head turns all the way around","its skin can see light","its tongue senses movement"],"Paragraph 4."],
+ ["As used in paragraph 4, \"remarkable\" most nearly means",["unusual and impressive","ordinary","dangerous","tiny","colorful"],"Worth remarking on."],
+ ["The last sentence suggests that a chameleon's color is often",["a signal to others","a mistake","a disguise only","an accident","a sign of illness"],"\"Less a disguise than a message.\""],
+ ["Compared with the octopus passage, this passage shows that",["animals can change color for different reasons","all color-changing animals are colorblind","chameleons use chromatophores the same way","octopuses communicate more than chameleons","only sea animals change color"],"Octopuses mostly hide, chameleons often communicate."]],
+ extra:[
+ ["What do many people believe about why chameleons change color?",["they do it mainly to blend in","they do it to sleep","they do it to find water","they do it to grow","they do it to swim"],"Paragraph 1."],
+ ["What is packed into the layer of cells under a chameleon's outer skin?",["tiny crystals","pigment sacs","water drops","small bones","feathers"],"Paragraph 3."],
+ ["How long can a chameleon's tongue be?",["longer than its own body","about one inch","half its body","as long as its tail only","the same as a frog's"],"Paragraph 4."],
+ ["The word \"complicated\" in paragraph 1 means",["having many parts","simple","false","exciting","boring"],"The real story has more to it."],
+ ["Which detail supports the idea that color helps with temperature?",["it may darken in the morning and lighten as it warms","it turns bright to attract a mate","its eyes move on their own","its tongue is sticky","it turns dull after losing"],"Paragraph 2."]]}},
+{aExtra:[
+ ["Who did many of the laborers include?",["recent immigrants","soldiers","farmers from the Midwest","students","sailors"],"Paragraph 3."],
+ ["Which towns does the passage say grew along the canal?",["Syracuse and Rochester","Boston and Philadelphia","Chicago and Detroit","Albany and Boston","Baltimore and Richmond"],"Paragraph 4."],
+ ["The word \"mocked\" in paragraph 2 means",["made fun of","praised","built","paid for","measured"],"Critics laughed at the idea."],
+ ["Which best describes the order of the passage?",["the problem, the plan, the building and the results","the results first, then the cause","a list of facts in no order","a comparison of two canals","a single day in the life of a worker"],"It moves from the problem to the results."]],
+ b:{title:"A shortcut between oceans", kind:"History",
+ text:["Before 1914, a ship sailing from New York to San Francisco had to travel all the way around the southern tip of South America, a trip of about 13,000 miles. The Panama Canal cut that voyage by roughly 8,000 miles.",
+ "The idea of a canal across Panama, where only a narrow strip of land separates the Atlantic and Pacific Oceans, was old. In the 1880s, a French company tried to dig one. It failed after years of work, defeated by landslides, money troubles and diseases such as yellow fever and malaria, which killed thousands of workers.",
+ "The United States took over the project in 1904. This time, doctors led a campaign against the mosquitoes that spread those diseases, draining standing water and screening buildings. Engineers also changed the plan. Instead of digging all the way down to sea level, they built locks that lift ships about 85 feet up to a large lake created by damming a river, then lower them back down on the other side.",
+ "The canal opened in 1914. Today, more than 10,000 ships pass through it in a typical year, carrying goods between the two oceans.",
+ "Like the Erie Canal almost a century earlier, the Panama Canal showed that a project many people doubted could change how the world moved its goods."],
+ qs:[
+ ["The passage is mainly about",["how the Panama Canal was built and why it mattered","the history of San Francisco","why the French company was the best builder","how mosquitoes spread disease","sailing around South America for fun"],"It covers the problem, the attempts, the building and the results."],
+ ["About how many miles did the canal cut from a New York to San Francisco voyage?",["8,000","13,000","5,000","1,914","85"],"Paragraph 1."],
+ ["Why did the French attempt fail, according to the passage?",["landslides, money troubles and disease","the United States stopped it","there was no water nearby","the ships were too big","workers refused to dig"],"Paragraph 2."],
+ ["What did doctors do to fight disease?",["fought the mosquitoes that spread it","built new hospitals in New York","stopped all work in summer","gave workers new boots","moved the canal to Mexico"],"Paragraph 3."],
+ ["Why did engineers build locks?",["to lift ships up to a lake and back down","to keep fish out","to stop ships from leaving","to measure the water","to slow down the work"],"They didn't dig all the way to sea level."],
+ ["How high do the locks lift ships?",["about 85 feet","about 8 feet","about 850 feet","about 13 feet","about 1,914 feet"],"Paragraph 3."],
+ ["As used in paragraph 2, \"defeated\" most nearly means",["beaten","helped","paid","surprised","delayed slightly"],"The problems beat the French company."],
+ ["Which detail shows that the canal is still important?",["more than 10,000 ships pass through it in a typical year","it opened in 1914","the French tried first","mosquitoes spread disease","Panama is narrow"],"Paragraph 4."],
+ ["The last paragraph connects the Panama Canal to the Erie Canal by showing that both",["were doubted but changed how goods moved","were built by France","connect two oceans","opened in 1825","are in New York"],"Both proved doubters wrong."],
+ ["Why was Panama a good place for a canal?",["only a narrow strip of land separates the two oceans","it has no rivers","it is close to New York","it never rains there","it is far from the ocean"],"Paragraph 2."]],
+ extra:[
+ ["When did the United States take over the project?",["1904","1880","1914","1825","1817"],"Paragraph 3."],
+ ["Which two diseases does the passage name?",["yellow fever and malaria","flu and measles","chicken pox and colds","polio and mumps","malaria and the flu"],"Paragraph 2."],
+ ["What was created by damming a river?",["a large lake","a new ocean","a railroad","a mountain","a desert"],"Paragraph 3."],
+ ["What did ships have to sail around before the canal?",["the southern tip of South America","Africa","Greenland","Australia","the North Pole"],"Paragraph 1."],
+ ["The author's tone is best described as",["informative","angry","silly","sad","doubtful"],"It explains facts in a neutral way."]]}},
+{aExtra:[
+ ["What has the fence lost in the drifts?",["its pickets","its gate","its paint","its shadow","its color"],"Line 3."],
+ ["What wakes the town in the last stanza?",["plows, boots, shovels and the bus","birds singing","the rabbit","a church bell","rain"],"The last stanza lists them."],
+ ["Who is with the speaker at the window?",["the speaker's brother","a friend","the speaker's dog","a neighbor","a teacher"],"\"My brother presses his nose to the glass.\""],
+ ["The poem is mostly written in",["the present tense","the future tense only","the past tense only","questions","commands"],"\"wears\", \"presses\", \"counts\"."]],
+ b:{title:"The kite", kind:"Poetry",
+ text:["All winter it leaned in the closet,",
+ "a folded thing of paper and string,",
+ "waiting the way a seed waits",
+ "for something it can't name.",
+ "",
+ "Now March is loud with wind.",
+ "We run the length of the field,",
+ "and the kite drags, stumbles, drags,",
+ "then catches, and lifts, and is gone",
+ "",
+ "up into a sky so wide",
+ "it makes the hills look small.",
+ "I hold the spool with both hands.",
+ "The string hums like a wire,",
+ "",
+ "and I understand for the first time",
+ "how something light can pull so hard,",
+ "how letting go a little at a time",
+ "is the only way to make it fly."],
+ qs:[
+ ["The poem is mainly about",["flying a kite after a long winter","building a kite from wood","losing a kite in a storm","a seed growing in a garden","a winter in the closet"],"The kite waits all winter, then flies in March."],
+ ["The kite is compared to a seed because both",["wait for the right moment","are green","are planted in soil","are very heavy","are made of string"],"\"Waiting the way a seed waits.\""],
+ ["\"March is loud with wind\" suggests that",["the wind is strong","March is a noisy holiday","people shout in March","it is very calm","there is thunder"],"Loud wind is strong wind."],
+ ["The words \"drags, stumbles, drags\" show that at first the kite",["struggles to get off the ground","flies easily","breaks","is caught in a tree","is too heavy to move"],"It bumps along before it catches the wind."],
+ ["The sky is described as \"so wide it makes the hills look small\" to show",["how big and open the sky feels","that the hills are far away","that the kite is lost","that it is getting dark","that the hills are flat"],"The sky's size is the point."],
+ ["\"The string hums like a wire\" is an example of",["a simile","a question","a rhyme","an exaggerated number","a list"],"It uses \"like\" to compare."],
+ ["In the last stanza, the speaker learns that",["letting go a little at a time makes the kite fly","holding tight makes it fly","kites are too hard to fly","wind is dangerous","light things are weak"],"The final lines."],
+ ["The last stanza could also be read as a lesson about",["giving something freedom so it can grow","never trusting the wind","keeping things locked away","running faster than others","staying indoors in winter"],"Letting go gradually is how things rise."],
+ ["The mood of the poem shifts from",["quiet waiting to excitement","joy to sadness","fear to anger","summer to winter","noise to silence"],"Winter waiting gives way to a windy flight."],
+ ["Both this poem and \"First snow\" describe",["a moment of seeing the world in a new way","a sad goodbye","a school day","a trip to the city","a family argument"],"Both capture a fresh, special moment."]],
+ extra:[
+ ["Where was the kite kept all winter?",["in the closet","in the garage","under the bed","in a tree","in the attic"],"Line 1."],
+ ["What is the kite made of?",["paper and string","plastic and wire","cloth and wood","leaves","feathers"],"Line 2."],
+ ["How does the speaker hold the spool?",["with both hands","with one finger","with their teeth","with a friend","tied to a fence"],"Stanza 3."],
+ ["What does \"lifts, and is gone\" describe?",["the kite rising high into the sky","the kite breaking","the speaker leaving","the wind stopping","the field disappearing"],"It rises out of easy sight."],
+ ["Who is the speaker of the poem?",["someone flying the kite","the kite itself","the wind","a seed","a hill"],"\"I hold the spool.\""]]}},
+{aExtra:[
+ ["What did Robinson lead the league in during his first season?",["stolen bases","home runs","strikeouts","walks","errors"],"Paragraph 4."],
+ ["For how long did Rickey ask Robinson not to fight back?",["at least at first","forever","only during spring","only in Brooklyn","for one game"],"Paragraph 3."],
+ ["The word \"barrier\" in paragraph 1 means",["something that blocks the way","a kind of baseball","a famous stadium","a team rule about uniforms","a reward"],"The color barrier kept Black players out."],
+ ["The author's attitude toward Robinson is best described as",["respectful","critical","doubtful","bored","jealous"],"The passage praises his courage and play."]],
+ b:{title:"More than 3,000 hits", kind:"Biography",
+ text:["Roberto Clemente grew up in Carolina, Puerto Rico, the youngest of seven children. He played baseball with a stick and a ball made of tied-up rags before he ever owned a real bat.",
+ "In 1955, he joined the Pittsburgh Pirates, where he would play his entire 18-year career. Clemente was a brilliant all-around player. He won 12 Gold Glove awards for his fielding in right field, where his powerful throwing arm stopped many runners from trying to take an extra base. He won four batting titles and was named the National League's Most Valuable Player in 1966.",
+ "On September 30, 1972, Clemente hit a double for the 3,000th hit of his career, a milestone few players ever reach.",
+ "Clemente cared deeply about helping others, especially in Latin America. In December 1972, a powerful earthquake struck Nicaragua. When he learned that supplies were not reaching the people who needed them, he decided to fly there himself with a plane full of food and medicine. On December 31, the plane crashed shortly after takeoff, and Clemente was killed.",
+ "The next year, he became the first Latin American player elected to the Baseball Hall of Fame. Today, Major League Baseball's Roberto Clemente Award honors a player each year for his work in the community."],
+ qs:[
+ ["The passage is mainly about",["Roberto Clemente's career and his care for others","the history of Puerto Rico","the Nicaragua earthquake","how to throw from right field","the Pittsburgh Pirates' stadium"],"It covers his play and his service."],
+ ["What did Clemente play with as a child before he had a real bat?",["a stick and a ball of tied-up rags","a broom and a rock","nothing at all","a tennis racket","his brother's glove"],"Paragraph 1."],
+ ["Which team did Clemente play for his whole career?",["the Pittsburgh Pirates","the Brooklyn Dodgers","the New York Yankees","the Kansas City Monarchs","a team in Puerto Rico"],"Paragraph 2."],
+ ["The 12 Gold Glove awards show that Clemente was",["an excellent fielder","a great pitcher","a fast runner only","a team owner","a coach"],"Gold Gloves are for fielding."],
+ ["As used in paragraph 3, \"milestone\" most nearly means",["an important achievement","a stone on a road","a mistake","a type of hit","a ballpark"],"Reaching 3,000 hits is a big marker."],
+ ["Why did Clemente decide to fly to Nicaragua himself?",["supplies were not reaching the people who needed them","he wanted to play baseball there","the team asked him to","he lived in Nicaragua","he was on vacation"],"Paragraph 4."],
+ ["What was on the plane?",["food and medicine","baseball equipment","his family","newspaper reporters","the Pirates team"],"Paragraph 4."],
+ ["What honor did Clemente receive the year after he died?",["he became the first Latin American player in the Hall of Fame","he won the MVP award","he was named team captain","his team won the World Series","he won a Gold Glove"],"The last paragraph."],
+ ["The Roberto Clemente Award most likely honors players who",["help their communities","hit the most home runs","steal the most bases","play right field","are from Puerto Rico"],"It honors community work."],
+ ["Like Jackie Robinson, Clemente is remembered for",["both his play and the example he set off the field","playing for the Dodgers","inventing a new pitch","his first game in 1947","never winning an award"],"Both passages praise more than their stats."]],
+ extra:[
+ ["Where did Clemente grow up?",["Carolina, Puerto Rico","Pittsburgh","Brooklyn","Nicaragua","Kansas City"],"Paragraph 1."],
+ ["In what year was Clemente named MVP?",["1966","1955","1972","1947","1973"],"Paragraph 2."],
+ ["What kind of hit was his 3,000th hit?",["a double","a home run","a single","a triple","a bunt"],"Paragraph 3."],
+ ["How many children were in Clemente's family?",["seven","three","twelve","two","eighteen"],"He was the youngest of seven."],
+ ["The word \"brilliant\" in paragraph 2 means",["outstanding","shiny","careless","new","quiet"],"He was an outstanding player."]]}},
+{aExtra:[
+ ["What are carotenoids?",["yellow and orange pigments","green chemicals","red pigments made in fall","cells that cut off leaves","a kind of tree"],"Paragraph 2."],
+ ["When are anthocyanins made?",["in the fall","all summer","only in spring","only at night","in winter"],"Paragraph 4."],
+ ["Why would a tree make little food in winter?",["there is too little sunlight","it has too much water","the roots freeze solid","animals eat the leaves","it is too warm"],"The last paragraph."],
+ ["The passage is organized mainly by",["explaining causes and effects","telling a story","comparing two trees","listing dates","giving opinions"],"It explains why each color appears."]],
+ b:{title:"Why birds fly south", kind:"Science",
+ text:["Every fall, billions of birds leave their summer homes and fly toward warmer places, some traveling thousands of miles. Every spring, many of them make the trip back. This yearly journey is called migration.",
+ "Birds do not migrate mainly because they are cold. Many birds can survive freezing temperatures. The bigger problem is food. In northern places, winter means fewer insects, seeds and fruits. By flying to warmer regions, birds can find enough to eat. In spring, they return north, where long summer days bring plenty of food for raising chicks.",
+ "Finding the way is an even greater puzzle. Scientists have found that birds use several tools. Some follow landmarks such as coastlines and mountain ranges. Many use the position of the sun during the day and the stars at night. Experiments suggest that some birds can even sense Earth's magnetic field, almost like having a built-in compass.",
+ "The journey is dangerous. Storms, tall buildings and long stretches without food all take a toll. To prepare, many birds eat far more than usual before they leave, storing fat as fuel. Some tiny songbirds nearly double their weight before crossing large bodies of water without stopping."],
+ qs:[
+ ["The passage mainly explains",["why and how birds migrate","how to build a birdhouse","why birds sing","what birds eat in summer only","how cold harms birds"],"It covers reasons, navigation and dangers."],
+ ["According to the passage, the main reason birds migrate is",["to find enough food","to escape the cold","to find new friends","to escape cats","to see new places"],"Paragraph 2."],
+ ["Why do birds return north in spring?",["long summer days bring plenty of food for raising chicks","the south becomes too cold","they forget the way","their feathers grow back","the north has fewer insects"],"Paragraph 2."],
+ ["Which is NOT a way birds find their way, according to the passage?",["following other animals' tracks","landmarks","the sun","the stars","Earth's magnetic field"],"Tracks are not mentioned."],
+ ["The phrase \"built-in compass\" suggests that some birds",["can sense direction without tools","carry small compasses","are made of metal","can only fly north","get lost easily"],"Paragraph 3."],
+ ["As used in paragraph 4, \"take a toll\" most nearly means",["cause harm","charge money","count birds","give directions","help birds"],"They harm many birds."],
+ ["Why do many birds eat more than usual before leaving?",["to store fat as fuel","to get heavier for the cold","because food is cheaper","to hide food","to grow new feathers"],"Paragraph 4."],
+ ["The detail about songbirds nearly doubling their weight supports the idea that",["the journey requires a lot of energy","songbirds are lazy","songbirds never migrate","water is easy to cross","food is easy to find on the way"],"They need fuel for long flights."],
+ ["The word \"region\" in paragraph 2 most nearly means",["area","season","bird","river","flight"],"A warmer area."],
+ ["Like the leaves passage, this passage describes",["how living things respond to the change of seasons","how money developed","how to fly a kite","why octopuses change color","the history of canals"],"Both explain changes that come with fall."]],
+ extra:[
+ ["What is the yearly journey of birds called?",["migration","hibernation","navigation","evaporation","celebration"],"Paragraph 1."],
+ ["What can many birds survive, according to the passage?",["freezing temperatures","months without food","any storm","flying into buildings","swimming across oceans"],"Paragraph 2."],
+ ["What do birds use at night to find their way?",["the stars","the moon only","street lights","sound","smell"],"Paragraph 3."],
+ ["Which dangers does the passage name?",["storms, tall buildings and long stretches without food","hunters and cars only","snakes and cats","too much food","rivers and lakes only"],"Paragraph 4."],
+ ["The author's purpose is mainly to",["inform","persuade","entertain with a story","complain","give directions"],"It explains facts."]]}},
+{aExtra:[
+ ["Where was the bicycle kept?",["in Grandpa's garage under a tarp","in Theo's bedroom","at a museum","in a shop window","in the backyard"],"Paragraph 1."],
+ ["What tool did they use to scrub rust off the chain?",["a stiff wire brush","a hammer","a sponge","sandpaper only","a screwdriver"],"Paragraph 3 lists it."],
+ ["The word \"coasted\" in paragraph 5 means",["rolled without pedaling","crashed","raced loudly","walked","fell"],"He glided into the driveway."],
+ ["What lesson does the story suggest?",["things can be worth more after you put work into them","new things are always better","old things should be thrown away","phones are bad","grandparents never smile"],"Theo comes to value the old bike."]],
+ b:{title:"Lost: one gray cat", kind:"Fiction",
+ text:["The poster on the lamppost was crooked and already wrinkled from the rain. LOST, it said in marker. GRAY CAT. ANSWERS TO PEPPER. Below that was a phone number and a drawing of a cat that looked more like a cloud with whiskers.",
+ "Maya stopped. She had seen a gray cat that morning, curled on the steps of the empty house at the end of her street.",
+ "\"It's probably a different cat,\" said her friend Jun, tugging her toward the bus stop. \"There are a million gray cats.\"",
+ "But Maya kept thinking about it all through school. During math, she drew whiskers in the margin of her worksheet. At lunch, she told Jun she was going to check.",
+ "After school, the cat was still there. Maya knelt on the sidewalk and said, softly, \"Pepper?\" The cat's ears turned toward her. It stood, stretched and walked down the steps as if it had been waiting all day for someone to ask.",
+ "That evening, a girl about Maya's age opened her front door and burst into tears at the sight of the gray cat in Maya's arms. \"I made the poster,\" the girl said, wiping her face. \"I know the drawing is terrible.\"",
+ "\"It was good enough,\" Maya said."],
+ qs:[
+ ["The story is mainly about",["a girl who helps return a lost cat","a girl who adopts a stray cat","two friends who argue about school","a cat that runs away from Maya","a drawing contest"],"Maya finds Pepper and brings her home."],
+ ["Why does Maya stop at the lamppost?",["she sees a poster about a lost gray cat","the bus is late","Jun asks her to","she drops her backpack","she sees a cat on it"],"Paragraph 1."],
+ ["Jun's comment that there are \"a million gray cats\" shows that he",["doubts it is the same cat","wants a cat","is afraid of cats","made the poster","knows Pepper"],"He thinks it's probably a different cat."],
+ ["Maya drawing whiskers on her worksheet suggests that she",["can't stop thinking about the cat","is bored with art","wants to be an artist","forgot her homework","dislikes math"],"The cat stays on her mind."],
+ ["What happens when Maya says \"Pepper?\"",["the cat's ears turn and it comes to her","the cat runs away","Jun laughs","the owner appears","nothing happens"],"Paragraph 5."],
+ ["The description of the drawing as \"a cloud with whiskers\" is meant to be",["funny","frightening","sad","scientific","angry"],"It pokes gentle fun at the drawing."],
+ ["How does the owner feel when she sees Pepper?",["overjoyed","angry","confused","bored","jealous"],"She bursts into tears at the sight of her cat."],
+ ["Maya's reply, \"It was good enough,\" shows that she is",["kind","rude","proud of herself","bored","worried"],"She makes the girl feel better about the drawing."],
+ ["Which word best describes Maya?",["determined","careless","shy","lazy","forgetful"],"She follows up on her hunch all day."],
+ ["Like Theo in \"The red bicycle\", Maya",["sticks with something others doubted","finds an old bike","gives up quickly","dislikes animals","lives with her grandfather"],"Both follow through despite doubts."]],
+ extra:[
+ ["Where had Maya seen the gray cat that morning?",["on the steps of an empty house","in a tree","at school","on the bus","in Jun's yard"],"Paragraph 2."],
+ ["What was the poster written with?",["marker","paint","pencil","crayon","chalk"],"Paragraph 1."],
+ ["Why was the poster wrinkled?",["from the rain","Jun crumpled it","it was old paper","the cat scratched it","it was folded"],"Paragraph 1."],
+ ["When did Maya go back to check on the cat?",["after school","before breakfast","at lunch","the next morning","late at night"],"Paragraph 5."],
+ ["The word \"burst\" in the sixth paragraph suggests the girl cried",["suddenly","quietly","slowly","angrily","by pretending"],"Burst means all at once."]]}},
+{aExtra:[
+ ["Why did metals work better than fish or fruit as money?",["they lasted a long time","they tasted better","they were lighter than paper","they grew back","they were free"],"Paragraph 3."],
+ ["What does barter mean, according to the passage?",["trading goods directly","paying with coins","saving money in a bank","printing paper money","using cards"],"Paragraph 1."],
+ ["The word \"divided\" in paragraph 3 means",["split into parts","added together","lost","traded","stamped"],"Metal could be split into smaller pieces."],
+ ["The passage is organized",["in time order, from long ago to today","from today back to long ago","as a list of opinions","as a story about one farmer","as a comparison of two countries"],"It moves from barter to cards and phones."]],
+ b:{title:"Why prices change", kind:"Social studies",
+ text:["Why does a plane ticket cost more around holidays? Why are strawberries cheaper in summer? Much of the answer comes down to two ideas: supply and demand.",
+ "Supply is how much of something is available to buy. Demand is how much people want to buy it. When many people want something and there is not much of it, sellers can charge more, and the price usually rises. When there is plenty of something and fewer people want it, sellers often lower the price to attract buyers.",
+ "Strawberries show how this works. In summer, farms nearby harvest huge amounts, so supply is high and prices fall. In winter, strawberries must be grown in greenhouses or shipped from far away, so supply is lower and prices rise.",
+ "Holiday travel works the other way. Supply, the number of seats on planes, stays about the same, but demand jumps as families travel to see relatives. With more people competing for the same seats, prices climb.",
+ "Prices also send signals. When the price of something rises, it encourages businesses to make more of it and encourages some buyers to choose something else. Over time, these choices can bring supply and demand back into balance."],
+ qs:[
+ ["The passage mainly explains",["how supply and demand affect prices","how to grow strawberries","why holidays are fun","how planes fly","how to save money"],"It explains the two ideas with examples."],
+ ["According to the passage, supply is",["how much of something is available to buy","how much people want something","the price of an item","the money a buyer has","a kind of store"],"Paragraph 2."],
+ ["When many people want something and there is little of it, the price usually",["rises","falls","stays the same","disappears","becomes free"],"Paragraph 2."],
+ ["Why are strawberries cheaper in summer?",["nearby farms harvest huge amounts","people dislike them in summer","they are shipped from far away","greenhouses are closed","stores give them away"],"Paragraph 3."],
+ ["Why do plane tickets cost more around holidays?",["demand rises while the number of seats stays about the same","airlines add more seats","fewer people travel","fuel is free","planes are slower"],"Paragraph 4."],
+ ["The holiday travel example is different from the strawberry example because",["it is demand, not supply, that changes","prices fall instead of rise","it is about food","supply jumps","nothing changes"],"\"Holiday travel works the other way.\""],
+ ["As used in paragraph 5, \"signals\" most nearly means",["messages","lights","sounds","prices","stores"],"Prices tell businesses and buyers something."],
+ ["According to the last paragraph, a rising price can lead businesses to",["make more of the item","stop making the item","lower the price right away","close their stores","hide the item"],"Paragraph 5."],
+ ["The questions in paragraph 1 are used to",["get the reader interested in the topic","test the reader","complain about prices","describe a trip","list the passage's sources"],"They open the topic with familiar examples."],
+ ["Like the passage about money, this passage is about",["how people exchange goods and set their value","farming history","how canals work","animal behavior","poetry"],"Both deal with exchange and value."]],
+ extra:[
+ ["What is demand?",["how much people want to buy something","how much of something exists","the cost of shipping","a kind of tax","the number of stores"],"Paragraph 2."],
+ ["Where do winter strawberries come from, according to the passage?",["greenhouses or far away","nearby farms only","the freezer only","nowhere","holiday markets"],"Paragraph 3."],
+ ["What might sellers do when there is plenty of something and fewer buyers?",["lower the price","raise the price","stop selling forever","hide it","give it to farmers"],"Paragraph 2."],
+ ["Over time, the choices of buyers and sellers can bring supply and demand",["back into balance","further apart","to zero","into the future","to the airport"],"The last paragraph."],
+ ["The author's tone is best described as",["clear and explanatory","angry","worried","silly","sad"],"It calmly explains an idea."]]}},
+{aExtra:[
+ ["Which country was Karl von Frisch from?",["Austria","Germany","France","Sweden","the United States"],"Paragraph 2."],
+ ["What does the bee do after a straight run?",["circles back and repeats it","flies away","lands on a flower","sleeps","stings another bee"],"Paragraph 2."],
+ ["Why was von Frisch's work doubted at first?",["many scientists did not believe an insect could share exact information","he had no hives","bees can't see","he made up his data","bees are too small to watch"],"The last paragraph."],
+ ["The word \"confirmed\" in the last paragraph means",["showed to be true","disproved","forgot","copied","questioned"],"Later experiments backed him up."]],
+ b:{title:"Following the trail", kind:"Science",
+ text:["If you have ever seen a line of ants marching across a kitchen floor, you have watched one of nature's most efficient delivery systems at work.",
+ "Many kinds of ants find food by following chemical trails. When a worker ant discovers food, it heads back to the nest, touching its body to the ground every so often and leaving behind tiny amounts of chemicals called pheromones. Other ants can smell these chemicals with their antennae, and they follow the trail to the food.",
+ "As more ants travel the path and add their own pheromones, the trail grows stronger. When the food runs out, ants stop adding to the trail, and the chemicals slowly fade. The ants then spread out to search for something new.",
+ "The system has a clever side effect. If there are two paths to the same food, ants on the shorter path complete more trips in the same amount of time. That path gets more pheromones, so more ants choose it, until most of the colony is using the shortest route. No single ant planned it.",
+ "Computer scientists have borrowed this idea. Programs inspired by ant trails are used to find efficient routes for delivery trucks and data moving through networks."],
+ qs:[
+ ["The passage is mainly about",["how ants use chemical trails to find food","how to keep ants out of kitchens","how ants build nests","the life of the queen ant","why ants are dangerous"],"It explains pheromone trails."],
+ ["What are pheromones, according to the passage?",["chemicals ants leave behind","ants that find food","the ants' antennae","a type of food","the path to the nest"],"Paragraph 2."],
+ ["How do other ants detect the trail?",["they smell it with their antennae","they see colored marks","they hear a buzzing sound","they follow sunlight","they taste the floor"],"Paragraph 2."],
+ ["Why does the trail grow stronger?",["more ants travel it and add pheromones","the food gets bigger","it rains","the queen orders it","the ants run faster"],"Paragraph 3."],
+ ["What happens when the food runs out?",["ants stop adding to the trail and it fades","the trail gets stronger","ants stay on the trail forever","the nest moves","ants make a new queen"],"Paragraph 3."],
+ ["Why do most ants end up on the shorter path?",["ants on it make more trips, so it gets more pheromones","a leader ant chooses it","it has more food","the longer path is blocked","ants can see which is shorter"],"Paragraph 4."],
+ ["The sentence \"No single ant planned it\" suggests that",["the best route comes from many small actions together","one ant is in charge","ants are confused","the route is chosen by chance only","humans plan ant routes"],"The pattern emerges from the group."],
+ ["As used in paragraph 1, \"efficient\" most nearly means",["working well without waste","slow","noisy","expensive","dangerous"],"A well-run delivery system."],
+ ["How have computer scientists used this idea?",["to find efficient routes for trucks and data","to build robot ants","to make ant poison","to study insects in labs","to design new kitchens"],"The last paragraph."],
+ ["Both this passage and the bee passage describe",["insects sharing information about food","insects that change color","birds migrating","how plants make food","how canals are built"],"Bees dance and ants leave trails."]],
+ extra:[
+ ["When does a worker ant leave pheromones?",["on its way back to the nest after finding food","only at night","while sleeping","when it is hurt","only inside the nest"],"Paragraph 2."],
+ ["What do ants do after a trail fades?",["spread out to search for something new","go to sleep","follow the old trail","build a new nest","leave the colony"],"Paragraph 3."],
+ ["The word \"fade\" in paragraph 3 means",["slowly disappear","get brighter","spread out","move faster","change color"],"The chemicals weaken over time."],
+ ["What does the line of ants in a kitchen show, according to paragraph 1?",["a delivery system at work","ants are lost","ants are fighting","the ants are sick","the kitchen is clean"],"Paragraph 1."],
+ ["The author's purpose is mainly to",["explain","persuade","entertain with a made-up story","warn","complain"],"It explains how the system works."]]}},
+{aExtra:[
+ ["What time does the passage say most teenagers start to feel sleepy?",["about 11 p.m.","about 9 p.m.","about midnight","about 8 p.m.","about 10 p.m."],"Paragraph 2."],
+ ["What happens to the body's internal clock during the teen years?",["it shifts later","it stops","it shifts earlier","it speeds up the heart","it disappears"],"Paragraph 2."],
+ ["The word \"alert\" in paragraph 4 means",["awake and paying attention","sleepy","worried","late","loud"],"Alert students are awake and focused."],
+ ["Which statement would the author most likely agree with?",["Schools should plan around students' sleep needs","Teenagers need less sleep than adults","Sports matter more than sleep","Early starts help learning","Sleep has nothing to do with learning"],"That's the whole argument."]],
+ b:{title:"Keep the bell where it is", kind:"Opinion",
+ text:["Starting school later sounds like an easy way to help tired students. But moving the first bell would create new problems for many families, and those problems deserve attention.",
+ "First, many parents need to drop their children off before work. If school started an hour later, some families would have to pay for extra care in the morning or leave children home alone. For working families, that is not a small change.",
+ "Second, a later start means a later end. Students in sports, music and clubs would get home after dark for much of the year, leaving less time for homework and family dinners. Students with after-school jobs might lose hours or pay.",
+ "Third, a later start does not guarantee more sleep. Some students might simply stay up later, especially if phones and screens keep them awake.",
+ "Sleep matters, and schools should help. But there are other ways to do it, such as teaching students about sleep habits, limiting homework that keeps them up late and offering quiet study time during the day. Those changes could help students without turning every family's schedule upside down."],
+ qs:[
+ ["The author's main argument is that",["moving the school start time would cause new problems","students need less sleep","schools should start even earlier","phones should be banned","sports should be cancelled"],"The first paragraph states it."],
+ ["According to paragraph 2, a later start could force some families to",["pay for extra care in the morning","move to a new town","skip school","buy a car","start work later"],"Paragraph 2."],
+ ["Which problem does paragraph 3 describe?",["students getting home after dark","students skipping lunch","buses breaking down","teachers quitting","longer summer breaks"],"Paragraph 3."],
+ ["In paragraph 4, the author suggests that a later start",["might not lead to more sleep","always leads to more sleep","is required by law","makes phones less fun","helps families save money"],"Students might just stay up later."],
+ ["Which solution does the author suggest instead?",["teaching students about sleep habits","starting school at 6 a.m.","ending sports","longer school days","banning homework completely"],"The last paragraph."],
+ ["The phrase \"turning every family's schedule upside down\" means",["greatly disrupting families' routines","flipping a calendar","starting the day at night","helping families","moving into a new house"],"It means causing big changes."],
+ ["The author's tone is best described as",["reasonable and cautious","furious","silly","sad","uncertain"],"The author agrees sleep matters but argues carefully."],
+ ["How does this passage differ from \"Let students sleep\"?",["it argues against a later start time","it argues for a later start time","it is a story","it is about sports only","it agrees with every point"],"The two take opposite sides."],
+ ["Which point from \"Let students sleep\" does this author also accept?",["sleep matters","teenagers feel sleepy at 11 p.m.","schools should start later","sports schedules can't change","attendance doesn't matter"],"\"Sleep matters, and schools should help.\""],
+ ["As used in paragraph 4, \"guarantee\" most nearly means",["promise for certain","prevent","delay","measure","suggest"],"A later start doesn't promise more sleep."]],
+ extra:[
+ ["How many main reasons does the author give before the conclusion?",["three","one","two","five","ten"],"First, second, third."],
+ ["Which students might lose hours or pay?",["students with after-school jobs","students in music only","teachers","bus drivers","parents"],"Paragraph 3."],
+ ["What might keep students awake, according to paragraph 4?",["phones and screens","homework only","noisy neighbors","sports","breakfast"],"Paragraph 4."],
+ ["The first sentence of the passage does what?",["admits the other side's idea sounds good","gives a statistic","tells a story","asks a question","describes the author"],"\"Sounds like an easy way to help.\""],
+ ["Which word best describes the author's suggested changes?",["gentler","stricter","sillier","costlier","louder"],"They help without upsetting schedules."]]}}
+];
+
+</script>
+<script>
 // Paste the web app URL from Google Apps Script between the quotes, then save and upload this file.
 window.SHEET_URL = 'https://script.google.com/macros/s/AKfycbyPTGpwqRDtnlq8T5vIsQnK5XunoiWc-C4ZuO8S2PEbx60-eDnVsjzRENe35DsiUI1Q/exec';
 </script>
@@ -803,12 +1299,19 @@ function reviewQs(d){
  return pick.map((w,i)=>pickVer(`d${d}r${i}`,reviewVersions(w,`d${d}r${i}`)));
 }
 function mainOf(d){return d%2?{kind:'math',data:M[(d-1)/2]}:{kind:'reading',data:R[d/2-1]}}
-function mainQs(d){const m=mainOf(d);if(!m.data)return[];
- if(m.kind==='math')return m.data.probs.map((p,i)=>({...mixed({id:`d${d}m${i}`,text:esc(p[0]),choices:p[1],a:0,why:p[2]}),sid:`d${d}m${i}`,more:false}));
- const bank=(window.READING_BANK||[])[d/2-1]||[],used=state.rb[d]|0;
- return m.data.qs.map((p,i)=>{const sid=`d${d}m${i}`,v=state.ver[sid]|0;
-  const src=v>0&&bank[v-1]?bank[v-1]:p,id=v>0&&bank[v-1]?`d${d}b${v-1}`:sid;
-  return{...mixed({id,text:esc(src[0]),choices:src[1],a:0,why:src[2]}),sid,more:used<bank.length,bank:true}});}
+// 20 questions a day: math has 20 problems, reading has two passages of 10. Each has a bank of backup questions.
+function mainParts(d){const m=mainOf(d);if(!m.data)return[];
+ if(m.kind==='math'){const more=(window.MATH_MORE||[])[(d-1)/2]||{};
+  return[{pre:'m',bpre:'e',key:String(d),list:m.data.probs.concat(more.probs||[]),bank:more.extra||[]}]}
+ const i=d/2-1,old=(window.READING_BANK||[])[i]||[],more=(window.READING_MORE||[])[i]||{};
+ const parts=[{pre:'m',bpre:'e',key:String(d),list:m.data.qs.concat(old.slice(0,4)),bank:old.slice(4).concat(more.aExtra||[]),passage:m.data}];
+ if(more.b)parts.push({pre:'n',bpre:'f',key:d+'B',list:more.b.qs,bank:more.b.extra||[],passage:more.b});
+ return parts}
+function partQs(d,pt){const used=state.rb[pt.key]|0;
+ return pt.list.map((p,i)=>{const sid=`d${d}${pt.pre}${i}`,v=state.ver[sid]|0,alt=v>0?pt.bank[v-1]:null;
+  const src=alt||p,id=alt?`d${d}${pt.bpre}${v-1}`:sid;
+  return{...mixed({id,text:esc(src[0]),choices:src[1],a:0,why:src[2]}),sid,more:used<pt.bank.length,bank:true,bkey:pt.key,blen:pt.bank.length}})}
+function mainQs(d){return mainParts(d).flatMap(pt=>partQs(d,pt))}
 
 let state={done:{},picks:{},ver:{},rb:{}};
 let cur=1,showKey=false,db=null,ref=null,remote=false,loaded=false;
@@ -831,8 +1334,8 @@ function qHTML(q,n){
   return `<button data-q="${q.id}" data-s="${q.sid}" data-c="${ci}" class="${cls}"${p!=null?' disabled':''}><span>${L[pos]}</span>${esc(q.choices[ci])}</button>`}).join('');
  let why=p==null?'':`<p class="why ${p===q.a?'r':'x'}">${p===q.a?'Right.':'Not quite. The answer is '+L[q.order.indexOf(q.a)]+'.'} ${esc(q.why)}</p>`;
  if(p!=null&&p!==q.a){
-  if(q.more)why+=`<button class="ghost retry" data-retry="${q.sid}">${q.bank?'Try a new question on this passage':'Try again with a new version'}</button>`;
-  else if(!/m\d+$/.test(q.sid)||q.bank)why+=`<p class="muted" style="margin:6px 0 0">${q.bank?'No more extra questions for this passage. Reread the part the explanation points to.':'That was the last version. Go back over the word card and try it again tomorrow.'}</p>`;
+  if(q.more)why+=`<button class="ghost retry" data-retry="${q.sid}">${q.bank?(cur%2?'Try a new problem':'Try a new question on this passage'):'Try again with a new version'}</button>`;
+  else if(!/m\d+$/.test(q.sid)||q.bank)why+=`<p class="muted" style="margin:6px 0 0">${q.bank?(cur%2?'No more extra problems today. Read the explanation and redo it on paper.':'No more extra questions for this passage. Reread the part the explanation points to.'):'That was the last version. Go back over the word card and try it again tomorrow.'}</p>`;
  }
  return `<div class="q" id="q-${q.sid}"><p><b>${n}.</b>${q.text}</p><div class="ch">${btns}</div>${why}</div>`;
 }
@@ -841,7 +1344,7 @@ function renderDay(){
  const d=cur,ws=dayWords(d),m=mainOf(d),vq=vocabQs(d),rq=reviewQs(d),mq=mainQs(d);
  const mainTitle=m.kind==='math'?`Math: ${esc(m.data.title)}`:`Reading: ${esc(m.data.title)}`;
  let n=0;
- const plan=[['#new','New words','10 min'],['#practice','Word practice','10 min'],...(rq.length?[['#review','Review','5 min']]:[]),['#main',m.kind==='math'?'Math lesson and problems':'Reading passage','30 min'],['#finish','Check and finish','5 min']];
+ const plan=[['#new','New words','8 min'],['#practice','Word practice','7 min'],...(rq.length?[['#review','Review','5 min']]:[]),['#main',m.kind==='math'?'Math lesson and 20 problems':'2 passages, 20 questions','35 min'],['#finish','Check and finish','5 min']];
  let h=`<section><div class="w"><h2>Day ${d}: 5 new words and ${m.kind==='math'?'math':'reading'}</h2>
  <div class="plan">${plan.map(p=>`<a href="${p[0]}"><b>${p[1]}</b><span>${p[2]}</span></a>`).join('')}</div>
  <div class="tools" style="margin-top:12px"><button class="ghost" id="keyBtn">${showKey?'Hide':'Show'} answer key</button>${state.done[d]?'<span class="muted">This day is done. Pick another day above.</span>':''}</div></div></section>`;
@@ -850,12 +1353,14 @@ function renderDay(){
  if(rq.length)h+=`<section id="review"><div class="w"><h2>Review earlier words</h2>${rq.map(q=>qHTML(q,++n)).join('')}</div></section>`;
  if(m.kind==='math'){
   h+=`<section id="main"><div class="w"><span class="tag">Math</span><h2>${esc(m.data.title)}</h2><div class="lesson"><div class="box"><h3>What to know</h3><ul>${m.data.lesson.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="box"><h3>Worked example</h3><p style="margin:0 0 6px;font-weight:600">${esc(m.data.example[0])}</p>${m.data.example.slice(1).map(x=>`<p style="margin:4px 0">${esc(x)}</p>`).join('')}</div></div>
-  <p class="muted">No calculator. Show your work on paper. About 2 minutes a problem today, since you're learning. On the real test you'll have about 70 seconds.</p>${mq.map(q=>qHTML(q,++n)).join('')}
+  <p class="muted">No calculator. Show your work on paper. 20 problems, about 90 seconds each. On the real test you'll have about 70 seconds. Missed one? Press the button under it for a new problem. Each day has 5 extra.</p>${mq.map(q=>qHTML(q,++n)).join('')}
   <div class="box"><h3>To finish the hour</h3><p style="margin:0">Redo every problem you missed on paper without looking at the explanation. Write each missed topic in an error log.</p></div></div></section>`;
  } else {
-  h+=`<section id="main"><div class="w"><span class="tag">Reading · ${esc(m.data.kind)}</span><h2>${esc(m.data.title)}</h2><p class="muted">Read once, writing a few words beside each paragraph about its point. Then answer from the text, not from what you already know. Aim for 12 minutes. Missed one? Press the button under it for a new question on the same passage. Each passage has 5 extra.</p>
-  <div class="passage${m.data.kind==='Poetry'?' poem':''}">${m.data.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div>${mq.map(q=>qHTML(q,++n)).join('')}
-  <div class="box"><h3>To finish the hour</h3><p style="margin:0">Write a 3 sentence summary of the passage. Then read a book of your choice for 15 minutes and write down 3 words you don't know with their meanings.</p></div></div></section>`;
+  const parts=mainParts(d);
+  h+=`<section id="main"><div class="w"><p class="muted">Two passages, 10 questions each. Read once, writing a few words beside each paragraph about its point. Then answer from the text, not from what you already know. Aim for 15 minutes a passage. Missed one? Press the button under it for a new question on the same passage. Each passage has 5 extra.</p>`;
+  parts.forEach((pt,k)=>{const P=pt.passage;
+   h+=`<span class="tag" style="margin-top:${k?26:0}px">Passage ${k+1} · ${esc(P.kind)}</span><h2>${esc(P.title)}</h2><div class="passage${P.kind==='Poetry'?' poem':''}">${P.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div>${partQs(d,pt).map(q=>qHTML(q,++n)).join('')}`});
+  h+=`<div class="box"><h3>To finish the hour</h3><p style="margin:0">Write a 2 sentence summary of each passage. Write down any word you didn't know, with its meaning.</p></div></div></section>`;
  }
  const t=tally(d);
  h+=`<section id="finish"><div class="w"><h2>Check and finish</h2><div class="score"><div><b>${t.r}/${t.total}</b>right today</div><div><b>${t.n}/${t.total}</b>answered</div></div>
@@ -879,12 +1384,12 @@ $('day').addEventListener('click',e=>{
  const keep=sid=>{const box=$('q-'+sid),y=box?box.getBoundingClientRect().top:0;render();const nb=$('q-'+sid);if(nb&&box)window.scrollBy(0,nb.getBoundingClientRect().top-y);save()};
  if(b.dataset.q){if(state.picks[b.dataset.q]!=null)return;state.picks[b.dataset.q]=+b.dataset.c;logAnswer(b.dataset.q,+b.dataset.c);keep(b.dataset.s);return}
  if(b.dataset.retry){const sid=b.dataset.retry;
-  if(/m\d+$/.test(sid)){const k=state.rb[cur]|0,bank=(window.READING_BANK||[])[cur/2-1]||[];if(k>=bank.length)return;state.rb[cur]=k+1;state.ver[sid]=k+1}
+  if(/[mn]\d+$/.test(sid)){const q=mainQs(cur).find(x=>x.sid===sid);if(!q)return;const k=state.rb[q.bkey]|0;if(k>=q.blen)return;state.rb[q.bkey]=k+1;state.ver[sid]=k+1}
   else state.ver[sid]=Math.min(2,(state.ver[sid]|0)+1);
   keep(sid);return}
  if(b.id==='keyBtn'){showKey=!showKey;renderDay();return}
  if(b.id==='doneBtn'){if(state.done[cur])delete state.done[cur];else{state.done[cur]=new Date().toLocaleDateString();const t=tally(cur);send({day:cur,section:'Day finished',question:'',version:'',result:`${t.r} right of ${t.total}`,answer:'',correctAnswer:''})}render();save();return}
- if(b.id==='resetBtn'){const re=new RegExp('^d'+cur+'[a-z]');for(const k of Object.keys(state.picks))if(re.test(k))delete state.picks[k];for(const k of Object.keys(state.ver))if(re.test(k))delete state.ver[k];delete state.rb[cur];render();save()}
+ if(b.id==='resetBtn'){const re=new RegExp('^d'+cur+'[a-z]');for(const k of Object.keys(state.picks))if(re.test(k))delete state.picks[k];for(const k of Object.keys(state.ver))if(re.test(k))delete state.ver[k];delete state.rb[cur];delete state.rb[cur+'B'];render();save()}
 });
 
 const boot=h=>{if(h&&h.cur)cur=h.cur;if(h&&h.showKey)showKey=true;render()};
@@ -896,9 +1401,9 @@ boot({});
 const QKEY='ssat-daily-outbox',DKEY='ssat-daily-device';
 let device='';try{device=localStorage.getItem(DKEY)||'';if(!device){device=Math.random().toString(36).slice(2,8);localStorage.setItem(DKEY,device)}}catch(e){}
 let outbox=[];try{outbox=JSON.parse(localStorage.getItem(QKEY)||'[]')}catch(e){}
-function sectionOf(id){if(/s\d/.test(id))return'Synonym';if(/a\d/.test(id))return'Analogy';if(/r\d/.test(id))return'Review';if(/b\d/.test(id))return'Reading (extra)';return cur%2?'Math':'Reading'}
+function sectionOf(id){const k=/^d\d+([a-z])/.exec(id)?.[1];return{s:'Synonym',a:'Analogy',r:'Review',m:cur%2?'Math':'Reading 1',n:'Reading 2',e:cur%2?'Math (extra)':'Reading 1 (extra)',f:'Reading 2 (extra)'}[k]||'Other'}
 function logAnswer(id,c){const q=allQs(cur).find(x=>x.id===id);if(!q)return;
- const v=/v(\d)$/.exec(id);send({day:cur,section:sectionOf(id),question:q.text.replace(/<br>/g,' ').replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim().slice(0,200),version:v?+v[1]+1:1,result:c===q.a?'right':'wrong',answer:q.choices[c],correctAnswer:q.choices[q.a]})}
+ const v=/v(\d)$/.exec(id),x=/[ef](\d+)$/.exec(id);send({day:cur,section:sectionOf(id),question:q.text.replace(/<br>/g,' ').replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim().slice(0,200),version:v?+v[1]+1:x?'extra '+(+x[1]+1):1,result:c===q.a?'right':'wrong',answer:q.choices[c],correctAnswer:q.choices[q.a]})}
 function send(row){row.time=new Date().toLocaleString();row.device=device;outbox.push(row);flush()}
 let sending=false;
 async function flush(){
