@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSAT daily practice</title>
+<meta name="description" content="A daily SSAT practice program for a middle level student: one hour a day for 21 days. Each day has five new vocabulary words with synonym and analogy practice, a review of earlier words, and either a math lesson with problems or a reading passage with questions, all checked instantly with explanations. Looks like a pencil yellow study workbook, a test prep course or daily homework tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14161b);--ink:light-dark(#1b1f27,#eef0f4);--soft:light-dark(#5a6170,#a8afbd);
+--band:#ffc62e;--bandink:#1b1f27;--slate:#232833;--slateink:#f2f3f6;
+--card:light-dark(#f4f5f7,#1d2027);--line:light-dark(#dfe2e7,#323844);
+--ok:light-dark(#1f8a4c,#4fcf86);--okbg:light-dark(#e3f5ea,#173325);--bad:light-dark(#c62828,#ff7a6b);--badbg:light-dark(#fde8e6,#3a1d1b);--blue:light-dark(#1d5fd1,#6fa3ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0 0 .45em}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(23px,3.2vw,30px)}h3{font-size:18px}
+.w{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,36px)}
+header{background:var(--band);color:var(--bandink);padding:26px 0 22px}
+header p{margin:.2em 0 0;max-width:62ch}
+.stats{display:flex;flex-wrap:wrap;gap:12px 34px;margin:18px 0 16px}
+.stat b{display:block;font:700 clamp(30px,5vw,42px)/1 Sora,sans-serif}
+.stat span{font-size:14px;font-weight:600}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+.days button{min-height:48px;border-radius:8px;border:2px solid rgba(0,0,0,.25);background:#fffdf3;color:#1b1f27;font:600 14px Inter,sans-serif;cursor:pointer;padding:2px;line-height:1.1}
+.days button small{display:block;font-size:10px;font-weight:500;opacity:.75}
+.days button.done{background:#1b1f27;color:#ffc62e;border-color:#1b1f27}
+.days button.cur{outline:3px solid #1b1f27;outline-offset:2px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:0;background:var(--slate);color:var(--slateink);cursor:pointer}
+button.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.plan{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.plan a{flex:1 1 150px;text-decoration:none;color:inherit;background:var(--card);border-radius:10px;padding:10px 12px;border-left:5px solid var(--band)}
+.plan a b{display:block}.plan a span{font-size:13px;color:var(--soft)}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.muted{color:var(--soft);font-size:14px}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.word{background:var(--card);border-radius:12px;padding:16px;border-top:5px solid var(--band)}
+.word h3{font-size:22px;margin:0}.word em{color:var(--soft);font-size:14px}
+.word p{margin:.4em 0 0}.word .ex{font-family:Literata,Georgia,serif;font-style:italic}
+.q{margin:18px 0;padding-bottom:6px}
+.q>p{margin:0 0 8px;font-weight:500}
+.q>p b{font-family:Sora,sans-serif;margin-right:6px}
+.ch{display:grid;gap:6px}
+.ch button{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-weight:500;padding:8px 12px;min-height:44px}
+.ch button span{font-family:Sora,sans-serif;font-weight:700;width:1.3em;flex:none}
+.ch button:hover:not(:disabled){border-color:var(--ink)}
+.ch button:disabled{cursor:default}
+.ch button.right{background:var(--okbg);border-color:var(--ok)}
+.ch button.wrong{background:var(--badbg);border-color:var(--bad)}
+.why{margin:8px 0 0;font-size:15px;padding:8px 12px;border-radius:8px;background:var(--card)}
+.why.r{border-left:4px solid var(--ok)}.why.x{border-left:4px solid var(--bad)}
+.retry{margin-top:8px}
+.lesson{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin:8px 0 10px}
+@media(max-width:760px){.lesson{grid-template-columns:minmax(0,1fr)}}
+.lesson ul{margin:0;padding-left:1.1em}.lesson li{margin:.3em 0}
+.box{background:var(--card);border-radius:12px;padding:16px}
+.passage{font-family:Literata,Georgia,serif;font-size:17px;line-height:1.7;background:var(--card);border-radius:12px;padding:clamp(16px,3vw,28px);max-width:72ch}
+.passage p{margin:0 0 .9em}.passage.poem p{margin:0;min-height:1em}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--band);color:#1b1f27;margin-bottom:8px}
+.score{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 16px}
+.score div{background:var(--card);border-radius:10px;padding:12px 16px;flex:1 1 150px}
+.score b{display:block;font:700 28px/1.1 Sora,sans-serif}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.status{font-size:13px;margin-top:10px}
+footer{padding:26px 0 46px;font-size:14px;color:var(--soft)}
+.key .ch button.k{background:var(--okbg);border-color:var(--ok)}
+</style>
+</head>
+<body>
+<header><div class="w">
+ <h1>SSAT daily practice</h1>
+ <p>One hour a day. Five new words every day, then a math lesson or a reading passage, every answer checked with an explanation.</p>
+ <div class="stats">
+  <div class="stat"><b id="sDays">0/21</b><span>days done</span></div>
+  <div class="stat"><b id="sWords">0</b><span>words learned</span></div>
+  <div class="stat"><b id="sAcc">–</b><span>answers right</span></div>
+ </div>
+ <div class="days" id="days" aria-label="Choose a day"></div>
+ <p class="status" id="status">Progress is saved in this browser.</p>
+</div></header>
+
+<main id="day"></main>
+
+<footer><div class="w">
+ Middle Level SSAT format: 30 synonym and 30 analogy questions in Verbal, 40 Reading questions, 50 Quantitative questions with no calculator. Every multiple choice question on the real test has five choices, and wrong answers cost a quarter point, so only guess after ruling out at least one choice.
+</div></footer>
+
+<script>
+// 5 new words a day for 21 days: [word, part of speech, meaning, synonym, example]
+window.WORDS = [
+// Day 1
+["abundant","adj.","more than enough; existing in large amounts","plentiful","The garden gave an abundant crop of tomatoes, so we shared them with the neighbors."],
+["candid","adj.","honest and direct, even when the truth is uncomfortable","frank","Maya gave a candid answer: she hadn't read the book."],
+["diligent","adj.","working hard and carefully","hardworking","A diligent student checks every answer before turning in a test."],
+["feeble","adj.","lacking strength","weak","The kitten was too feeble to climb out of the basket."],
+["meager","adj.","very small in amount; not enough","scanty","After the storm, the camp had only a meager supply of food."],
+// Day 2
+["benevolent","adj.","kind and wanting to help others","kind","The benevolent librarian stayed late to help students find sources."],
+["elated","adj.","extremely happy and excited","joyful","Jin was elated when he saw his name on the team list."],
+["hostile","adj.","unfriendly and ready to fight or oppose","unfriendly","The two cats gave each other hostile stares across the yard."],
+["lucid","adj.","clear and easy to understand","clear","Her lucid directions got us to the stadium without a wrong turn."],
+["obscure","adj.","not well known; hard to see or understand","unknown","The song was by an obscure band that almost no one had heard of."],
+// Day 3
+["prudent","adj.","showing good judgment about the future","sensible","It is prudent to save some of your allowance each week."],
+["reluctant","adj.","not wanting to do something","unwilling","Leo was reluctant to jump into the cold lake."],
+["tedious","adj.","long, slow and dull","boring","Copying the list by hand was a tedious job."],
+["vivid","adj.","bright and strong in color, or very lifelike in the mind","colorful","She painted the barn a vivid red."],
+["wary","adj.","careful because of possible danger","cautious","Hikers stay wary of loose rocks on steep trails."],
+// Day 4
+["adhere","v.","to stick to something, or to follow a rule closely","stick","The tape would not adhere to the wet wall."],
+["boisterous","adj.","loud, energetic and rowdy","noisy","The boisterous crowd cheered after every point."],
+["conceal","v.","to hide or keep secret","hide","He tried to conceal the gift behind his back."],
+["deter","v.","to discourage someone from doing something","discourage","The fence was built to deter deer from eating the plants."],
+["eminent","adj.","famous and respected in a field","famous","An eminent scientist visited our school to talk about space."],
+// Day 5
+["fortify","v.","to make stronger","strengthen","The town built walls to fortify itself against attack."],
+["gregarious","adj.","enjoying the company of others","sociable","Gregarious Sam knew everyone at the party within an hour."],
+["haughty","adj.","acting as if better than others","arrogant","The haughty player refused to shake hands after the game."],
+["impartial","adj.","treating all sides equally","fair","A referee must be impartial, no matter which team is winning."],
+["jeopardy","n.","danger of loss or harm","danger","Skipping practice put his place on the team in jeopardy."],
+// Day 6
+["kindle","v.","to start a fire, or to stir up a feeling","ignite","A great teacher can kindle a love of reading."],
+["lament","v.","to express sadness or regret about something","mourn","The fans lamented the closing of the old ballpark."],
+["mimic","v.","to copy someone's actions or voice","imitate","The parrot could mimic the sound of the doorbell."],
+["novice","n.","a person new to an activity","beginner","As a novice skier, Ana stayed on the easy slopes."],
+["obsolete","adj.","no longer used because something newer exists","outdated","Many people consider fax machines obsolete."],
+// Day 7
+["placid","adj.","calm and not easily upset","calm","The placid lake reflected the mountains like a mirror."],
+["quarrel","v.","to argue angrily","argue","The twins would quarrel over who got the front seat."],
+["replenish","v.","to fill up again","refill","The coach replenished the water cooler at halftime."],
+["scrutinize","v.","to look at very closely","examine","The jeweler scrutinized the ring under a bright lamp."],
+["thrifty","adj.","careful about spending money","economical","Being thrifty, Dad bought the cereal on sale."],
+// Day 8
+["ubiquitous","adj.","seeming to be everywhere","widespread","Phones have become ubiquitous in schools."],
+["vacant","adj.","empty; not filled or used","empty","The vacant lot became a community garden."],
+["wither","v.","to dry up and shrink","shrivel","Without water, the flowers began to wither."],
+["zealous","adj.","full of energy and passion for a cause","enthusiastic","The zealous fans painted their faces in team colors."],
+["aloof","adj.","not friendly; keeping apart from others","distant","The new student seemed aloof, but she was only shy."],
+// Day 9
+["barren","adj.","unable to produce crops or life","infertile","Nothing grew on the barren hillside."],
+["cower","v.","to crouch down in fear","cringe","The puppy cowered under the table during the thunderstorm."],
+["dormant","adj.","not active for a time, as if asleep","inactive","The volcano has been dormant for two hundred years."],
+["elude","v.","to escape or avoid, often by being clever","escape","The fox eluded the dogs by crossing the stream."],
+["flourish","v.","to grow strongly and do well","thrive","The tomato plants flourished in the sunny corner."],
+// Day 10
+["grueling","adj.","very tiring and difficult","exhausting","The final mile of the race was grueling."],
+["hinder","v.","to make something harder or slower","obstruct","Heavy snow hindered the rescue team."],
+["imminent","adj.","about to happen very soon","impending","Dark clouds warned that a storm was imminent."],
+["integrity","n.","the quality of being honest and having strong values","honor","She showed integrity when she returned the extra change."],
+["keen","adj.","sharp, or very eager and interested","sharp","Owls have keen eyesight in the dark."],
+// Day 11
+["lavish","adj.","rich, expensive and more than needed","extravagant","The hotel served a lavish breakfast buffet."],
+["malicious","adj.","meaning to cause harm","spiteful","Spreading the rumor was a malicious thing to do."],
+["negligent","adj.","failing to take proper care","careless","The negligent driver forgot to set the parking brake."],
+["ornate","adj.","covered with fancy decoration","decorated","The ornate frame was carved with leaves and birds."],
+["perplex","v.","to confuse someone completely","confuse","The last riddle perplexed everyone in the class."],
+// Day 12
+["quench","v.","to satisfy thirst, or to put out a fire","satisfy","Cold water quenched his thirst after the game."],
+["rigid","adj.","stiff and unable to bend; strict","stiff","The new shoes were rigid until he broke them in."],
+["sullen","adj.","silent and in a bad mood","gloomy","He sat sullen in the back seat after losing."],
+["timid","adj.","lacking confidence or courage","shy","The timid deer stepped out of the woods slowly."],
+["unanimous","adj.","agreed on by everyone","united","The vote to adopt the class pet was unanimous."],
+// Day 13
+["valiant","adj.","showing great courage","brave","The valiant firefighters ran into the burning building."],
+["wane","v.","to slowly become smaller or weaker","fade","Interest in the game waned after the first hour."],
+["adversary","n.","an enemy or opponent","opponent","The two chess players had been adversaries for years."],
+["berate","v.","to scold angrily","scold","The coach berated the team for showing up late."],
+["concise","adj.","giving a lot of information in few words","brief","Write a concise summary of no more than three sentences."],
+// Day 14
+["deplete","v.","to use up a supply","use up","The long trip depleted the car's gas tank."],
+["excavate","v.","to dig out of the ground","dig","Scientists excavated the dinosaur bones with small brushes."],
+["fickle","adj.","changing one's mind often","changeable","The weather in spring can be fickle."],
+["gullible","adj.","easily tricked","naive","The gullible boy believed the moon was made of cheese."],
+["humble","adj.","not proud; modest about oneself","modest","Even after winning, she stayed humble and thanked her team."],
+// Day 15
+["inevitable","adj.","certain to happen; unavoidable","unavoidable","With no studying, a poor grade was inevitable."],
+["jest","n.","a joke or playful remark","joke","He said it in jest, but she took it seriously."],
+["knack","n.","a natural skill for doing something","talent","Priya has a knack for solving puzzles."],
+["lofty","adj.","very tall, or very high in ideals","high","The eagle built its nest on a lofty cliff."],
+["mediocre","adj.","only average; not very good","ordinary","The food was mediocre, but the view was amazing."],
+// Day 16
+["nimble","adj.","quick and light in movement","agile","The nimble goat leaped from rock to rock."],
+["omit","v.","to leave out","exclude","Don't omit your name from the top of the page."],
+["pristine","adj.","perfectly clean and fresh, as if new","spotless","The new sneakers were pristine white."],
+["quaint","adj.","charming in an old-fashioned way","charming","They stayed in a quaint cottage by the sea."],
+["robust","adj.","strong and healthy","sturdy","A robust oak survived the hurricane."],
+// Day 17
+["skeptical","adj.","doubting that something is true","doubtful","Mom was skeptical that the homework was really done."],
+["tenacious","adj.","not giving up easily","persistent","The tenacious climber reached the summit on her third try."],
+["urban","adj.","having to do with a city","metropolitan","Urban areas have more buses and trains than farms do."],
+["versatile","adj.","able to do many different things well","adaptable","A versatile player can play every position on the field."],
+["wholesome","adj.","good for your health or your character","healthy","Oatmeal with fruit makes a wholesome breakfast."],
+// Day 18
+["apprehensive","adj.","worried that something bad may happen","anxious","Kai felt apprehensive before his first piano recital."],
+["blunder","n.","a careless or foolish mistake","mistake","Leaving the gate open was a big blunder."],
+["coax","v.","to gently persuade","persuade","She coaxed the cat out of the tree with a treat."],
+["docile","adj.","quiet and easy to control","obedient","The docile horse let the children ride it."],
+["endure","v.","to put up with something hard for a long time","withstand","The bridge was built to endure strong winds."],
+// Day 19
+["feasible","adj.","possible to do","possible","Building a treehouse in one weekend is feasible with help."],
+["gaudy","adj.","too bright or showy","flashy","The gaudy costume was covered in neon sequins."],
+["hoard","v.","to collect and hide a large supply","stockpile","Squirrels hoard acorns for the winter."],
+["illuminate","v.","to light up, or to make clear","light up","Lanterns illuminated the path to the cabin."],
+["jostle","v.","to push and bump against others in a crowd","shove","Fans jostled each other to get closer to the stage."],
+// Day 20
+["linger","v.","to stay longer than needed","remain","The smell of popcorn lingered in the room."],
+["meticulous","adj.","paying great attention to every detail","thorough","His meticulous notes covered every step of the experiment."],
+["nocturnal","adj.","active at night","nighttime","Bats are nocturnal animals."],
+["orator","n.","a skilled public speaker","speaker","The orator held the crowd's attention for an hour."],
+["profound","adj.","very deep or serious","deep","The trip had a profound effect on how she saw the world."],
+// Day 21
+["refute","v.","to prove that something is false","disprove","The scientist refuted the claim with new data."],
+["superfluous","adj.","more than is needed","unnecessary","Cut the superfluous words from your essay."],
+["tactful","adj.","careful not to upset others","diplomatic","A tactful friend tells you about spinach in your teeth quietly."],
+["verify","v.","to check that something is true","confirm","Always verify your answer by plugging it back in."],
+["yearn","v.","to want something very much","long for","In winter, she yearned for summer at the beach."]
+];
+
+// Two SSAT style analogies a day, using that day's words: [stem, choices, index of answer]
+window.ANALOGIES = [
+[["Abundant is to scarce as",["feeble is to strong","candid is to honest","diligent is to busy","meager is to small","heavy is to large"],0],
+ ["Diligent is to lazy as",["happy is to glad","candid is to dishonest","tall is to high","quick is to fast","old is to ancient"],1]],
+[["Elated is to sad as",["hostile is to friendly","lucid is to clear","big is to huge","kind is to nice","calm is to quiet"],0],
+ ["Lucid is to understand as",["obscure is to find","heavy is to lift","edible is to eat","loud is to whisper","dark is to see"],2]],
+[["Tedious is to boredom as",["tiring is to energy","frightening is to fear","quiet is to noise","easy is to effort","new is to age"],1],
+ ["Wary is to careless as",["reluctant is to eager","prudent is to wise","vivid is to bright","slow is to late","calm is to still"],0]],
+[["Glue is to adhere as",["scissors is to cut","paper is to fold","pencil is to erase","water is to burn","tape is to tear"],0],
+ ["Boisterous is to quiet as",["eminent is to famous","sad is to unhappy","conceal is to reveal","wet is to damp","deter is to stop"],2]],
+[["Haughty is to humility as",["gregarious is to friends","impartial is to fairness","rich is to money","fearful is to courage","tall is to height"],3],
+ ["Fortress is to fortify as",["bandage is to injure","umbrella is to protect","blanket is to freeze","window is to block","lock is to open"],1]],
+[["Novice is to expert as",["teacher is to school","student is to class","beginner is to start","child is to adult","player is to team"],3],
+ ["Match is to kindle as",["sponge is to absorb","nail is to bend","glass is to pour","rope is to cut","shoe is to walk"],0]],
+[["Placid is to agitated as",["thrifty is to wasteful","quiet is to hushed","big is to large","clear is to plain","bright is to shiny"],0],
+ ["Microscope is to scrutinize as",["telescope is to hear","map is to navigate","ruler is to weigh","radio is to see","clock is to weigh"],1]],
+[["Vacant is to occupied as",["empty is to hollow","aloof is to friendly","shy is to quiet","big is to giant","cold is to icy"],1],
+ ["Drought is to wither as",["rain is to dry","sun is to freeze","fire is to burn","wind is to calm","snow is to melt"],2]],
+[["Barren is to fertile as",["dormant is to active","dry is to dusty","hot is to warm","bare is to empty","small is to tiny"],0],
+ ["Garden is to flourish as",["desert is to bloom","business is to prosper","river is to dry","tree is to fall","cake is to burn"],1]],
+[["Grueling is to easy as",["hard is to tough","keen is to dull","sharp is to pointed","eager is to ready","quick is to swift"],1],
+ ["Dam is to hinder as",["bridge is to cross","wall is to climb","road is to block","door is to lock","fence is to obstruct"],4]],
+[["Lavish is to frugal as",["generous is to giving","ornate is to plain","fancy is to decorated","rich is to wealthy","large is to big"],1],
+ ["Negligent is to care as",["honest is to truth","careless is to mistake","clueless is to knowledge","brave is to courage","fair is to justice"],2]],
+[["Water is to quench as",["food is to satisfy","salt is to thirst","sun is to darken","ice is to heat","bread is to hunger"],0],
+ ["Timid is to bold as",["shy is to quiet","rigid is to flexible","sullen is to gloomy","strong is to tough","warm is to hot"],1]],
+[["Valiant is to coward as",["brave is to hero","honest is to liar","kind is to friend","quiet is to mouse","fast is to runner"],1],
+ ["Moon is to wane as",["sun is to set","star is to fall","tide is to freeze","cloud is to rain","wind is to blow"],0]],
+[["Shovel is to excavate as",["broom is to sweep","hammer is to saw","brush is to dig","pen is to read","fork is to stir"],0],
+ ["Fickle is to loyalty as",["humble is to modesty","gullible is to trust","careless is to caution","brave is to courage","smart is to brains"],2]],
+[["Jest is to laughter as",["insult is to anger","song is to silence","story is to sleep","joke is to tears","game is to work"],0],
+ ["Mediocre is to excellent as",["good is to fine","lofty is to tall","warm is to boiling","average is to ordinary","bad is to poor"],2]],
+[["Nimble is to clumsy as",["quick is to fast","pristine is to filthy","robust is to strong","quaint is to cute","neat is to tidy"],1],
+ ["Omit is to include as",["leave is to depart","remove is to add","skip is to jump","delete is to erase","forget is to lose"],1]],
+[["Skeptical is to belief as",["tenacious is to effort","versatile is to skill","doubtful is to certainty","urban is to city","healthy is to food"],2],
+ ["Urban is to city as",["rural is to countryside","tall is to building","noisy is to street","busy is to people","wide is to road"],0]],
+[["Apprehensive is to calm as",["docile is to wild","anxious is to worried","tired is to sleepy","sad is to blue","happy is to glad"],0],
+ ["Blunder is to mistake as",["triumph is to defeat","coax is to force","whisper is to shout","gift is to present","enemy is to friend"],3]],
+[["Gaudy is to plain as",["flashy is to bright","hoard is to share","shove is to push","lamp is to light","huge is to big"],1],
+ ["Flashlight is to illuminate as",["pillow is to wake","alarm is to sleep","eraser is to remove","pencil is to break","shoe is to hurt"],2]],
+[["Nocturnal is to owl as",["slow is to cheetah","aquatic is to fish","huge is to ant","silent is to dog","tall is to mouse"],1],
+ ["Orator is to speech as",["author is to novel","reader is to book","singer is to audience","painter is to brush","actor is to stage"],0]],
+[["Refute is to prove as",["deny is to reject","verify is to confirm","yearn is to want","destroy is to build","repair is to fix"],3],
+ ["Tactful is to rude as",["superfluous is to necessary","polite is to kind","gentle is to soft","calm is to still","clear is to plain"],0]]
+];
+
+</script>
+<script>
+// Math days. In every problem the first choice is the right answer: the page shuffles the choices.
+// [question, [right, wrong, wrong, wrong, wrong], short explanation]
+window.MATH = [
+{title:"Fractions",
+ lesson:["To add or subtract, rewrite the fractions with a common denominator, then add or subtract the tops.","To multiply, multiply tops and multiply bottoms. Cancel common factors first to keep numbers small.","To divide, flip the second fraction and multiply.","Turn mixed numbers into improper fractions before multiplying or dividing: 2 1/3 = 7/3.","To compare fractions, turn them into decimals or cross multiply."],
+ example:["What is 2/3 + 3/4?","Common denominator 12: 2/3 = 8/12 and 3/4 = 9/12.","8/12 + 9/12 = 17/12 = 1 5/12."],
+ probs:[
+ ["1/2 + 1/3 =",["5/6","2/5","1/6","2/6","3/5"],"3/6 + 2/6 = 5/6."],
+ ["3/4 − 1/6 =",["7/12","1/2","2/12","5/12","2/3"],"9/12 − 2/12 = 7/12."],
+ ["2/5 × 15/16 =",["3/8","17/21","2/3","3/4","1/8"],"Cancel: (2 × 15)/(5 × 16) = 30/80 = 3/8."],
+ ["3/4 ÷ 3/8 =",["2","9/32","1/2","3/2","4"],"3/4 × 8/3 = 24/12 = 2."],
+ ["2 1/3 written as an improper fraction is",["7/3","5/3","6/3","2/3","8/3"],"2 × 3 + 1 = 7, so 7/3."],
+ ["Which fraction is the largest?",["2/3","3/5","5/8","7/12","4/7"],"As decimals: 0.667, 0.6, 0.625, 0.583, 0.571."],
+ ["1 1/2 × 2 2/3 =",["4","2 1/3","3 1/6","2","4 1/3"],"3/2 × 8/3 = 24/6 = 4."],
+ ["A recipe uses 3/4 cup of sugar per batch. How much sugar is needed for 6 batches?",["4 1/2 cups","3 cups","6 3/4 cups","4 cups","5 1/4 cups"],"6 × 3/4 = 18/4 = 4 1/2."],
+ ["What is 2/3 of 27?",["18","9","24","12","21"],"27 ÷ 3 = 9, and 9 × 2 = 18."],
+ ["Sam read 1/4 of a book on Monday and 1/3 of it on Tuesday. What fraction of the book is left?",["5/12","7/12","1/2","2/7","1/12"],"1/4 + 1/3 = 7/12 read, so 1 − 7/12 = 5/12 left."]
+ ]},
+{title:"Decimals and percents",
+ lesson:["Percent means out of 100: 35% = 35/100 = 0.35.","Know these by heart: 1/2 = 50%, 1/4 = 25%, 1/5 = 20%, 1/8 = 12.5%, 1/3 ≈ 33.3%.","To find a percent of a number, change the percent to a decimal and multiply: 15% of 80 = 0.15 × 80.","Percent change = (change ÷ original) × 100.","To divide by a decimal, move both decimal points right until the divisor is a whole number."],
+ example:["A $40 shirt is 25% off. What is the sale price?","25% of 40 = 0.25 × 40 = 10.","40 − 10 = $30."],
+ probs:[
+ ["0.3 × 0.4 =",["0.12","1.2","0.012","0.7","12"],"3 × 4 = 12, with two decimal places: 0.12."],
+ ["3/8 written as a decimal is",["0.375","0.38","0.83","3.8","0.0375"],"3 ÷ 8 = 0.375."],
+ ["What is 15% of 80?",["12","8","15","10","1.2"],"0.15 × 80 = 12."],
+ ["6 is what percent of 24?",["25%","4%","18%","40%","6%"],"6 ÷ 24 = 0.25 = 25%."],
+ ["A price rises from $50 to $60. What is the percent increase?",["20%","10%","16.7%","60%","120%"],"Change 10 ÷ original 50 = 0.2 = 20%."],
+ ["4.5 ÷ 0.09 =",["50","5","0.5","500","405"],"Move both decimals two places: 450 ÷ 9 = 50."],
+ ["Which is equal to 0.6?",["3/5","6/100","60","1/6","0.06%"],"3 ÷ 5 = 0.6."],
+ ["A $120 jacket is on sale for 30% off. What is the sale price?",["$84","$36","$90","$96","$150"],"30% of 120 = 36, and 120 − 36 = 84."],
+ ["40% of a number is 18. What is the number?",["45","7.2","72","36","54"],"0.4 × n = 18, so n = 18 ÷ 0.4 = 45."],
+ ["2.5 + 0.75 − 1.05 =",["2.2","1.7","2.3","3.2","2.15"],"2.5 + 0.75 = 3.25, and 3.25 − 1.05 = 2.2."]
+ ]},
+{title:"Ratios and rates",
+ lesson:["A ratio compares parts: 3:5 means 3 parts to 5 parts, so 8 parts in all.","To split a total by a ratio, divide the total by the number of parts, then multiply.","Set up a proportion and cross multiply: 3/x = 12/20 means 12x = 60.","A rate is an amount per one unit: miles per hour, dollars per ounce.","Distance = rate × time."],
+ example:["The ratio of boys to girls in a class is 3:5. There are 32 students. How many are boys?","3 + 5 = 8 parts, and 32 ÷ 8 = 4 students per part.","Boys = 3 × 4 = 12."],
+ probs:[
+ ["The ratio of cats to dogs at a shelter is 2:3. There are 15 dogs. How many cats are there?",["10","6","12","9","5"],"15 dogs is 3 parts, so 1 part = 5 and cats = 2 × 5 = 10."],
+ ["4 pencils cost $1.20. At this rate, how much do 10 pencils cost?",["$3.00","$2.40","$4.80","$3.60","$12.00"],"One pencil costs 1.20 ÷ 4 = $0.30, so 10 cost $3.00."],
+ ["A car drives 180 miles in 3 hours. What is its average speed?",["60 mph","45 mph","50 mph","540 mph","90 mph"],"180 ÷ 3 = 60."],
+ ["A jar has red and blue marbles in a ratio of 4:7. There are 44 marbles. How many are red?",["16","4","11","28","24"],"11 parts, 44 ÷ 11 = 4, red = 4 × 4 = 16."],
+ ["If 3/x = 12/20, what is x?",["5","4","6","8","15"],"12x = 60, so x = 5."],
+ ["Which is the best buy?",["12 oz for $3.00","8 oz for $2.40","16 oz for $4.80","20 oz for $5.40","6 oz for $1.68"],"Per ounce: $0.25, $0.30, $0.30, $0.27, $0.28."],
+ ["On a map, 1 inch stands for 25 miles. How many miles do 3.5 inches stand for?",["87.5","75","80","90","100"],"3.5 × 25 = 87.5."],
+ ["Mia walks at 3 miles per hour for 2.5 hours. How far does she walk?",["7.5 miles","5.5 miles","6 miles","8 miles","10 miles"],"3 × 2.5 = 7.5."],
+ ["The ratio of boys to girls in a club is 5:4. There are 20 girls. How many students are in the club?",["45","25","36","40","50"],"20 girls is 4 parts, 1 part = 5, total 9 parts = 45."],
+ ["A machine makes 90 cups in 15 minutes. How many cups does it make in 1 hour?",["360","180","270","450","900"],"1 hour is 4 × 15 minutes, so 4 × 90 = 360."]
+ ]},
+{title:"Factors, multiples and primes",
+ lesson:["A prime number has exactly two factors, 1 and itself. 2 is the only even prime, and 1 is not prime.","Divisible by 3: the digits add up to a multiple of 3. By 9: the digits add up to a multiple of 9. By 4: the last two digits make a multiple of 4.","The greatest common factor (GCF) is the largest number that divides both numbers.","The least common multiple (LCM) is the smallest number both numbers divide into.","Odd + odd = even, odd × odd = odd, even × anything = even."],
+ example:["Buses leave every 6 minutes and trains every 8 minutes. Both leave at noon. When do they next leave together?","Multiples of 8: 8, 16, 24. 24 is also a multiple of 6.","LCM = 24, so 12:24."],
+ probs:[
+ ["Which number is prime?",["29","21","27","33","39"],"21 = 3 × 7, 27 = 3 × 9, 33 = 3 × 11, 39 = 3 × 13."],
+ ["What is the greatest common factor of 18 and 24?",["6","2","3","8","12"],"6 is the largest number that divides both."],
+ ["What is the least common multiple of 4 and 6?",["12","24","10","18","2"],"Multiples of 6: 6, 12. 12 is also a multiple of 4."],
+ ["Which number is divisible by 9?",["207","134","215","302","98"],"2 + 0 + 7 = 9."],
+ ["What is the remainder when 47 is divided by 6?",["5","1","2","3","7"],"6 × 7 = 42, and 47 − 42 = 5."],
+ ["If n is an odd number, which must be even?",["n + 1","n + 2","2n + 1","3n","n × n"],"Odd + 1 is always even."],
+ ["How many factors does 36 have?",["9","6","7","8","12"],"1, 2, 3, 4, 6, 9, 12, 18, 36."],
+ ["What is the sum of the prime numbers between 10 and 20?",["60","30","47","64","77"],"11 + 13 + 17 + 19 = 60."],
+ ["What is the smallest number greater than 40 that is divisible by both 3 and 5?",["45","42","50","55","60"],"Multiples of 15: 15, 30, 45."],
+ ["A bus leaves every 12 minutes and a train every 18 minutes. Both leave at 8:00. When do they next leave together?",["8:36","8:06","8:24","8:30","9:00"],"LCM of 12 and 18 is 36."]
+ ]},
+{title:"Order of operations, negatives and exponents",
+ lesson:["Order: parentheses, exponents, multiply and divide from left to right, then add and subtract from left to right.","Adding a negative is subtracting. Subtracting a negative is adding: 5 − (−3) = 8.","Negative × negative = positive. An odd number of negative signs gives a negative answer.","Exponents mean repeated multiplying: 2³ = 2 × 2 × 2 = 8.","Square roots undo squares: √49 = 7."],
+ example:["What is 3 + 4 × (6 − 2)² ÷ 8?","Parentheses: 6 − 2 = 4. Exponent: 4² = 16.","4 × 16 = 64, 64 ÷ 8 = 8, and 3 + 8 = 11."],
+ probs:[
+ ["8 + 2 × 5 =",["18","50","20","15","28"],"Multiply first: 2 × 5 = 10, then 8 + 10."],
+ ["(−6) + 9 − (−4) =",["7","−1","1","11","19"],"−6 + 9 = 3, and 3 + 4 = 7."],
+ ["(−3) × (−5) × (−2) =",["−30","30","−10","10","−15"],"Three negatives give a negative: 3 × 5 × 2 = 30."],
+ ["2³ + 3² =",["17","12","13","36","72"],"8 + 9 = 17."],
+ ["√81 − √16 =",["5","√65","65","13","25"],"9 − 4 = 5."],
+ ["20 − 12 ÷ 4 × 2 =",["14","4","16.5","18.5","2"],"12 ÷ 4 = 3, 3 × 2 = 6, 20 − 6 = 14."],
+ ["The temperature was −8°F and rose 15 degrees. What is the new temperature?",["7°F","−23°F","−7°F","23°F","15°F"],"−8 + 15 = 7."],
+ ["(5 − 9)² =",["16","−16","−8","8","4"],"(−4)² = 16."],
+ ["10² − 4 × 5² =",["0","400","2,400","50","180"],"100 − 4 × 25 = 100 − 100 = 0."],
+ ["If a = −2, what is a² − 3a?",["10","−10","−2","2","4"],"4 − (−6) = 10."]
+ ]},
+{title:"Solving equations",
+ lesson:["Whatever you do to one side, do to the other.","Undo adding or subtracting first, then undo multiplying or dividing.","With a variable on both sides, move all variable terms to one side first.","Check your answer by plugging it back into the original equation.","Watch for questions that ask for something other than x, like x + 3."],
+ example:["Solve 3x + 7 = 22.","Subtract 7: 3x = 15.","Divide by 3: x = 5. Check: 3 × 5 + 7 = 22."],
+ probs:[
+ ["If x + 9 = 23, then x =",["14","32","13","15","207"],"23 − 9 = 14."],
+ ["If 4x = 52, then x =",["13","12","14","48","208"],"52 ÷ 4 = 13."],
+ ["If 2x − 5 = 17, then x =",["11","6","12","22","8.5"],"2x = 22, x = 11."],
+ ["If x/3 + 4 = 10, then x =",["18","2","6","42","30"],"x/3 = 6, x = 18."],
+ ["If 5x + 3 = 2x + 18, then x =",["5","3","7","15","6"],"3x = 15, x = 5."],
+ ["If 3(n − 2) = 21, then n =",["9","5","7","23/3","8"],"n − 2 = 7, n = 9."],
+ ["If 2y + 6 = 20, what is y + 3?",["10","7","13","14","17"],"y = 7, so y + 3 = 10."],
+ ["Which value of x makes 7 − x > 3 true?",["3","4","5","6","7"],"7 − x > 3 means x < 4."],
+ ["A number is tripled and then decreased by 8. The result is 25. What is the number?",["11","6","9","33","17"],"3n − 8 = 25, 3n = 33, n = 11."],
+ ["If a ⊕ b means 2a − b, what is 5 ⊕ 3?",["7","2","13","4","1"],"2 × 5 − 3 = 7."]
+ ]},
+{title:"Word problems",
+ lesson:["Translate: \"is\" means =, \"of\" means ×, \"more than\" means +.","\"5 less than x\" is x − 5, not 5 − x.","Name the unknown with a letter and write one equation.","Average = sum ÷ count, so sum = average × count.","Consecutive numbers: n, n + 1, n + 2. Consecutive even numbers: n, n + 2, n + 4."],
+ example:["The sum of three consecutive whole numbers is 48. What are they?","n + (n + 1) + (n + 2) = 48, so 3n + 3 = 48.","3n = 45, n = 15: the numbers are 15, 16 and 17."],
+ probs:[
+ ["Five less than twice a number is 19. What is the number?",["12","7","14","24","9.5"],"2n − 5 = 19, 2n = 24, n = 12."],
+ ["Tom has 3 times as many cards as Ben. Together they have 64. How many does Ben have?",["16","21","32","48","61"],"b + 3b = 64, 4b = 64, b = 16."],
+ ["The average of four test scores is 85. What score on a fifth test would make the average 87?",["95","87","89","91","97"],"5 × 87 = 435 needed, 4 × 85 = 340 so far, 435 − 340 = 95."],
+ ["Adult tickets cost $8 and child tickets $5. A family buys 2 adult and 3 child tickets and pays with $40. How much change do they get?",["$9","$11","$7","$19","$13"],"16 + 15 = 31, and 40 − 31 = 9."],
+ ["Ana is 4 years older than Ben. In 3 years, the sum of their ages will be 30. How old is Ben now?",["10","12","13","8","14"],"(b + 3) + (b + 7) = 30, 2b = 20, b = 10."],
+ ["The sum of two consecutive even numbers is 54. What is the larger number?",["28","26","27","30","24"],"n + (n + 2) = 54, n = 26, larger is 28."],
+ ["A phone plan costs $20 a month plus $0.10 per text. One month's bill was $27.50. How many texts were sent?",["75","7.5","275","175","750"],"27.50 − 20 = 7.50, and 7.50 ÷ 0.10 = 75."],
+ ["A rectangle's perimeter is 36 and its length is twice its width. What is its width?",["6","9","12","18","4"],"2(2w + w) = 36, 6w = 36, w = 6."],
+ ["Jo spent 1/3 of her money on a book and $12 on lunch. She has $18 left. How much did she start with?",["$45","$30","$42","$54","$60"],"Two thirds of her money is 12 + 18 = 30, so all of it is 45."],
+ ["Pens cost $2 and notebooks $3. Liam bought 9 items for $23. How many notebooks did he buy?",["5","4","3","6","7"],"2(9 − n) + 3n = 23, 18 + n = 23, n = 5."]
+ ]},
+{title:"Angles and triangles",
+ lesson:["Angles on a straight line add to 180°. Angles around a point add to 360°.","The angles of a triangle add to 180°. The angles of a four-sided shape add to 360°.","Complementary angles add to 90°, supplementary angles to 180°.","Vertical angles (across from each other where two lines cross) are equal.","In an isosceles triangle the two base angles are equal. In an equilateral triangle every angle is 60°.","In a right triangle, a² + b² = c². Common ones: 3-4-5, 6-8-10, 5-12-13."],
+ example:["A triangle has angles of 50° and 65°. What is the third angle?","180 − 50 − 65 = 65.","Two angles are equal, so the triangle is isosceles."],
+ probs:[
+ ["Two angles of a triangle are 40° and 75°. What is the third angle?",["65°","55°","75°","115°","245°"],"180 − 40 − 75 = 65."],
+ ["What angle is supplementary to 128°?",["52°","62°","38°","128°","232°"],"180 − 128 = 52."],
+ ["What is the measure of each angle of an equilateral triangle?",["60°","45°","90°","30°","180°"],"180 ÷ 3 = 60."],
+ ["The top angle of an isosceles triangle is 40°. What is each base angle?",["70°","40°","140°","50°","100°"],"(180 − 40) ÷ 2 = 70."],
+ ["The angles of a triangle are in the ratio 1:2:3. What is the largest angle?",["90°","60°","30°","120°","180°"],"6 parts = 180, 1 part = 30, largest = 90."],
+ ["Two vertical angles measure 3x° and 75°. What is x?",["25","75","35","15","105"],"Vertical angles are equal: 3x = 75."],
+ ["A right triangle has legs of 6 and 8. How long is the longest side?",["10","14","12","48","100"],"36 + 64 = 100, √100 = 10."],
+ ["Three angles of a four-sided shape are 90°, 90° and 110°. What is the fourth?",["70°","80°","90°","110°","160°"],"360 − 290 = 70."],
+ ["What angle is complementary to 34°?",["56°","146°","66°","34°","46°"],"90 − 34 = 56."],
+ ["In a right triangle, one of the other two angles is twice the other. What is the smallest angle?",["30°","45°","60°","20°","35°"],"The other two add to 90: x + 2x = 90, x = 30."]
+ ]},
+{title:"Area, perimeter, volume and units",
+ lesson:["Rectangle: area = length × width, perimeter = 2 × length + 2 × width.","Triangle: area = 1/2 × base × height.","Circle: circumference = 2πr, area = πr².","Box: volume = length × width × height. Cube: side × side × side.","Units: 12 inches = 1 foot, 3 feet = 1 yard, 16 ounces = 1 pound, 60 minutes = 1 hour.","Doubling every side of a shape multiplies its area by 4."],
+ example:["A room is 12 feet by 15 feet. Carpet costs $3 per square foot. What does carpet for the room cost?","Area = 12 × 15 = 180 square feet.","180 × 3 = $540."],
+ probs:[
+ ["What is the area of a rectangle 7 units by 9 units?",["63","32","16","72","54"],"7 × 9 = 63."],
+ ["A square has a perimeter of 36. What is its area?",["81","36","9","144","324"],"Side = 36 ÷ 4 = 9, area = 81."],
+ ["A triangle has a base of 10 and a height of 6. What is its area?",["30","60","16","32","15"],"1/2 × 10 × 6 = 30."],
+ ["What is the area of a circle with a radius of 5?",["25π","10π","5π","100π","50π"],"π × 5² = 25π."],
+ ["What is the volume of a box 4 by 3 by 5?",["60","12","47","94","120"],"4 × 3 × 5 = 60."],
+ ["A cube has a volume of 64. How long is each side?",["4","8","16","21 1/3","6"],"4 × 4 × 4 = 64."],
+ ["How many inches are in 3.5 feet?",["42","35","36","40","84"],"3.5 × 12 = 42."],
+ ["If each side of a square is doubled, its area is multiplied by",["4","2","8","6","16"],"2 × 2 = 4."],
+ ["A circle has a circumference of 12π. What is its radius?",["6","12","3","24","36"],"2πr = 12π, r = 6."],
+ ["A fence goes around a yard 25 feet by 40 feet. Fencing costs $4 per foot. What does it cost?",["$520","$260","$4,000","$1,000","$400"],"Perimeter = 2 × 25 + 2 × 40 = 130, and 130 × 4 = 520."]
+ ]},
+{title:"Averages, data and probability",
+ lesson:["Mean is the sum divided by the count. Median is the middle number once they're in order. Mode is the most common. Range is largest minus smallest.","Probability = number of ways you want ÷ total number of outcomes.","For two separate events, multiply: two heads in a row = 1/2 × 1/2 = 1/4.","Probability is always between 0 and 1.","Read graph labels and units before answering."],
+ example:["Find the mean, median, mode and range of 4, 8, 8, 10, 15.","Mean = 45 ÷ 5 = 9. Median = 8 (the middle).","Mode = 8. Range = 15 − 4 = 11."],
+ probs:[
+ ["What is the mean of 6, 9, 10 and 15?",["10","9.5","9","12","40"],"40 ÷ 4 = 10."],
+ ["What is the median of 3, 11, 7, 2 and 9?",["7","6.4","9","11","2"],"In order: 2, 3, 7, 9, 11."],
+ ["What is the mode of 4, 5, 5, 6, 7, 7, 7, 8?",["7","5","6","6.125","4"],"7 appears three times."],
+ ["What is the range of 12, 3, 18 and 7?",["15","18","10","9","40"],"18 − 3 = 15."],
+ ["A bag has 3 red, 5 blue and 2 green marbles. What is the chance of picking blue?",["1/2","1/5","5/8","3/10","1/10"],"5 out of 10."],
+ ["A fair die is rolled. What is the chance of a number greater than 4?",["1/3","1/2","1/6","2/3","5/6"],"5 or 6: 2 out of 6."],
+ ["A coin is flipped twice. What is the chance of two heads?",["1/4","1/2","1/3","3/4","1/8"],"1/2 × 1/2."],
+ ["The average of 5 numbers is 12. What is their sum?",["60","17","12","2.4","48"],"5 × 12 = 60."],
+ ["In a class of 30, 40% walk to school and 1/3 take the bus. The rest come by car. How many come by car?",["8","10","12","18","20"],"12 walk, 10 ride the bus, 30 − 22 = 8."],
+ ["A spinner has 8 equal parts numbered 1 to 8. What is the chance of spinning an even number or a 1?",["5/8","1/2","3/8","1/8","3/4"],"2, 4, 6, 8 or 1: 5 out of 8."]
+ ]},
+{title:"Mixed review",
+ lesson:["Today mixes every topic so far, like a real Quantitative section.","Give yourself 12 minutes for the 10 problems, about 70 seconds each.","Skip any problem you can't start in 20 seconds and come back to it.","After checking, add each miss to your error log with its topic."],
+ example:["What is 25% of 3/4 of 80?","3/4 of 80 = 60.","25% of 60 = 15."],
+ probs:[
+ ["What is 3/5 of 45?",["27","9","15","25","30"],"45 ÷ 5 = 9, 9 × 3 = 27."],
+ ["What is 18% of 50?",["9","0.9","18","32","90"],"0.18 × 50 = 9."],
+ ["If 4x − 7 = 29, then x =",["9","5.5","8","36","7"],"4x = 36, x = 9."],
+ ["Juice and water are mixed in a 3:4 ratio. With 21 cups of juice, how much water is used?",["28 cups","7 cups","16 cups","25 cups","84 cups"],"21 is 3 parts, 1 part = 7, water = 28."],
+ ["What is the least common multiple of 8 and 12?",["24","4","48","96","20"],"Multiples of 12: 12, 24. 24 is a multiple of 8."],
+ ["A triangle has angles of 35° and 90°. What is the third angle?",["55°","65°","45°","125°","35°"],"180 − 125 = 55."],
+ ["A triangle has a base of 12 and a height of 5. What is its area?",["30","60","17","34","15"],"1/2 × 12 × 5 = 30."],
+ ["The mean of 7, 8, 12 and x is 10. What is x?",["13","10","9","11","40"],"Sum must be 40: 40 − 27 = 13."],
+ ["(−2)³ + 10 =",["2","18","−8","4","−2"],"(−2)³ = −8, and −8 + 10 = 2."],
+ ["A $60 game's price goes up 15%. What is the new price?",["$69","$75","$64.50","$51","$66"],"15% of 60 = 9, and 60 + 9 = 69."]
+ ]}
+];
+
+</script>
+<script>
+// Reading days. One passage each, with SSAT style questions.
+// In every question the first choice is the right answer: the page shuffles the choices.
+window.READING = [
+{title:"The recital", kind:"Fiction",
+ text:["Nora had practiced the sonata every afternoon for two months, but when her name was called, her fingers felt like they belonged to someone else. She walked to the piano slowly, counting the steps the way her teacher had told her to, and sat on the bench without looking at the audience.",
+ "The first notes came out too fast. She could hear it, and she was sure everyone else could too. For a moment she thought about stopping, standing up and walking off the stage. Then she remembered something Mr. Alvarez had said during their last lesson: \"The audience doesn't know the music as well as you do. They only know whether you keep going.\"",
+ "So she kept going. By the middle section, her hands had found their usual rhythm, and she stopped thinking about the people in the folding chairs. She thought instead about the rainy afternoons in the practice room, the pencil marks on her sheet music, and the one difficult passage that she had finally learned to play without a mistake.",
+ "When the last chord faded, there was a pause that seemed to last forever. Then the applause began. Nora stood, bowed the way she had rehearsed, and walked back to her seat. Her mother squeezed her hand. \"You rushed the beginning,\" Nora whispered.",
+ "\"Did you?\" her mother said. \"I didn't notice.\""],
+ qs:[
+ ["The passage is mainly about",["a girl who gets through a mistake during a performance","a girl who decides to quit the piano","a teacher who prepares students for a concert","a mother who wants her daughter to practice more","an audience that is unkind to a young performer"],"Nora starts too fast but keeps going and finishes well."],
+ ["At the start of the recital, Nora feels",["nervous","bored","angry","proud","sleepy"],"Her fingers feel like they belong to someone else, and she counts her steps."],
+ ["Mr. Alvarez's advice suggests that",["finishing a piece matters more than a small mistake","the audience will notice every error","Nora should play more slowly than usual","Nora should look at the audience while playing","practice is less important than talent"],"He says the audience only knows whether you keep going."],
+ ["The details about the practice room in paragraph 3 show that Nora",["is calmed by remembering her hard work","wishes she were somewhere else","has forgotten how to play the music","is distracted by the audience","dislikes her teacher"],"Thinking of her practice helps her find her rhythm."],
+ ["The mother's reply at the end suggests that",["Nora's mistake was not as noticeable as she feared","the mother was not listening","Nora played the whole piece badly","the mother wants Nora to practice more","the audience left early"],"She didn't notice the rushed beginning."],
+ ["As used in paragraph 3, \"passage\" most nearly means",["a section of music","a hallway","a trip by ship","the passing of time","a written text"],"Here it is a difficult part of the sonata."]
+ ]},
+{title:"Masters of disguise", kind:"Science",
+ text:["Few animals can change their appearance as quickly as the octopus. In less than a second, an octopus can turn from sandy brown to bright red, or cover its skin with stripes and spots that match the rocks around it.",
+ "The secret lies in thousands of tiny cells in the octopus's skin called chromatophores. Each chromatophore is a small sac of colored pigment, usually red, yellow, brown or black, surrounded by muscles. When the muscles pull outward, the sac stretches wide and its color shows. When they relax, the sac shrinks to a dot that is almost invisible. Because these muscles are controlled directly by nerves, the changes happen almost instantly.",
+ "Other skin cells add to the effect. Some reflect light to make shimmering blues and greens, and others reflect white light to brighten the skin. Many octopuses can also raise small bumps on their skin, called papillae, so that they look rough like coral or seaweed.",
+ "Octopuses use these abilities in several ways. Most often, they hide from predators such as sharks and eels by blending into the background. They also use sudden color changes to startle an attacker, and some species flash patterns when they hunt or when they meet another octopus.",
+ "Scientists find one fact especially puzzling: most octopuses appear to be colorblind. How an animal that may not see color can match its surroundings so well is still an open question."],
+ qs:[
+ ["The main purpose of the passage is to",["explain how and why octopuses change their appearance","argue that octopuses are dangerous","compare octopuses to sharks and eels","describe what octopuses eat","tell the story of one octopus"],"Each paragraph explains a part of octopus color change."],
+ ["According to the passage, chromatophores show their color when",["muscles stretch them wide","the octopus is asleep","they shrink to a dot","light hits papillae","the water gets warmer"],"Paragraph 2: when the muscles pull outward, the color shows."],
+ ["Octopus color changes are fast because",["nerves control the muscles directly","the octopus is colorblind","the pigment is very bright","the skin is very thin","they happen only at night"],"Paragraph 2 says nerves control the muscles."],
+ ["Papillae help an octopus",["look rough like its surroundings","see in color","swim faster","make blue and green colors","attract other octopuses"],"Paragraph 3: they make it look like coral or seaweed."],
+ ["The last paragraph suggests that scientists",["have not fully explained octopus camouflage","know everything about octopuses","believe octopuses see many colors","think chromatophores are not important","have stopped studying octopuses"],"It is \"still an open question.\""],
+ ["As used in paragraph 4, \"startle\" most nearly means",["surprise","attract","feed","follow","calm"],"A sudden change surprises an attacker."]
+ ]},
+{title:"Clinton's Ditch", kind:"History",
+ text:["In the early 1800s, moving goods across New York State was slow and expensive. Wagons pulled by horses bumped along rough roads, and shipping a ton of flour from the Great Lakes to New York City could cost more than the flour itself.",
+ "DeWitt Clinton, who later became governor of New York, believed the answer was a canal: a human-made waterway that would connect the Hudson River at Albany with Lake Erie at Buffalo. Many people thought the idea was foolish. The route was more than 350 miles long, and no one in the United States had built anything close to that size. Critics mocked the project as \"Clinton's Ditch.\"",
+ "Work began in 1817. Thousands of laborers, many of them recent immigrants, dug the channel mostly by hand, with shovels, picks and horses. Where the land rose and fell, they built locks, chambers that raise or lower boats from one water level to another.",
+ "When the Erie Canal opened in 1825, it proved the critics wrong. The cost of shipping goods dropped sharply, and the trip took days instead of weeks. Farmers in the Midwest could now sell their crops in the East, and New York City grew into the busiest port in the country. Towns such as Syracuse and Rochester grew up along its banks.",
+ "Today, railroads and highways carry most freight, but parts of the canal are still used, mostly by pleasure boats, bicycles and hikers on the paths beside it."],
+ qs:[
+ ["Which title best fits the passage?",["How a doubted canal changed New York","The life of DeWitt Clinton","Why railroads replaced canals","Farming in the Midwest","How locks work"],"The passage follows the canal from doubt to success."],
+ ["Critics called the project \"Clinton's Ditch\" because they",["thought it was a foolish idea","wanted to honor Clinton","knew it would succeed","worked on it themselves","lived in Buffalo"],"Paragraph 2 says many thought it foolish and mocked it."],
+ ["According to the passage, locks are used to",["move boats between different water levels","stop boats from leaving the canal","measure how deep the water is","keep workers safe","collect money from travelers"],"Paragraph 3 defines locks."],
+ ["Which was NOT a result of the canal, according to the passage?",["New York City became the state capital","shipping costs fell","Midwest farmers could sell crops in the East","towns grew along the canal","trips took days instead of weeks"],"The passage never says this, and Albany is named as a separate city."],
+ ["The first paragraph mainly serves to",["show the problem the canal was meant to solve","describe how the canal was built","explain who DeWitt Clinton was","list the towns along the canal","describe the canal today"],"It shows how slow and costly shipping was."],
+ ["The author's attitude toward the canal is best described as",["admiring","angry","doubtful","uninterested","amused"],"The author describes how it proved critics wrong and helped the state grow."]
+ ]},
+{title:"First snow", kind:"Poetry",
+ text:["Overnight the town forgot its name.",
+ "The mailbox wears a cap of white,",
+ "the fence has lost its pickets in the drifts,",
+ "and every street is one long, quiet page",
+ "that no one has begun to write.",
+ "",
+ "My brother presses his nose to the glass",
+ "and counts the tracks a rabbit left:",
+ "small commas, crossing from the hedge",
+ "to the place where summer's garden slept.",
+ "",
+ "Soon the plows will come with their yellow light,",
+ "and boots, and shovels, and the bus at eight.",
+ "But for now the world is holding still,",
+ "and we hold still with it, and wait."],
+ qs:[
+ ["The poem mainly describes",["the quiet moment after a snowfall, before the day begins","a dangerous winter storm","a family moving to a new town","a summer garden","a rabbit hunting for food"],"Snow has fallen overnight, and the plows haven't come yet."],
+ ["The line \"Overnight the town forgot its name\" suggests that",["snow has covered familiar things","the town has changed its name","the people have moved away","the speaker is confused","it is a holiday"],"Signs and shapes are hidden under the snow."],
+ ["Comparing the street to \"one long, quiet page\" suggests that the snow is",["smooth and untouched","dirty","melting","noisy","dangerous"],"A page no one has written on is blank and smooth."],
+ ["The rabbit tracks are described as \"small commas\" because they",["are small curved marks on the white snow","are written by the brother","form words","are very large","lead to the bus stop"],"Like commas on a white page."],
+ ["The last stanza shifts from",["stillness to the busy day that will soon start","winter to summer","sadness to anger","the brother to the rabbit","night to the next evening"],"It names plows, boots and the bus, but ends in the still moment."],
+ ["The mood of the poem is best described as",["calm and peaceful","tense and frightening","angry","silly","gloomy"],"Words like quiet, holding still and wait."]
+ ]},
+{title:"Number 42", kind:"Biography",
+ text:["On April 15, 1947, Jackie Robinson stepped onto Ebbets Field in Brooklyn as the first baseman for the Brooklyn Dodgers. With that game he became the first Black player in modern Major League Baseball, breaking a color barrier that had kept Black players in separate leagues for decades.",
+ "Robinson was already an outstanding athlete. At UCLA he had starred in four sports: baseball, football, basketball and track. He had also served in the U.S. Army during World War II before playing for the Kansas City Monarchs of the Negro Leagues.",
+ "Branch Rickey, the Dodgers' general manager, chose Robinson not only for his talent but for his self-control. Rickey knew that Robinson would face insults from fans, opposing players and even some teammates. He asked Robinson to promise that, at least at first, he would not fight back. Robinson kept that promise, answering cruelty with his performance on the field.",
+ "That performance was remarkable. In his first season, Robinson led the league in stolen bases and won the first Rookie of the Year award. Two years later, he was named the National League's Most Valuable Player.",
+ "In 1997, fifty years after his first game, Major League Baseball retired his number, 42, for every team. Today, on April 15 each year, every player in the major leagues wears number 42 in his honor."],
+ qs:[
+ ["The passage is mainly about",["Jackie Robinson's role in changing baseball","the history of Ebbets Field","how Branch Rickey ran the Dodgers","sports at UCLA","the Negro Leagues"],"It focuses on Robinson's first game and what followed."],
+ ["According to the passage, before joining the Dodgers, Robinson",["played for the Kansas City Monarchs","was a manager","played only baseball in college","coached at UCLA","played in Brooklyn for ten years"],"Paragraph 2."],
+ ["Branch Rickey asked Robinson not to fight back because he",["expected Robinson to face hostility and wanted him to stay calm","thought Robinson was a poor fighter","wanted Robinson to leave the team","did not believe Robinson would be insulted","wanted to protect the fans"],"Paragraph 3 explains the insults Rickey expected."],
+ ["The phrase \"answering cruelty with his performance\" means that Robinson",["responded to insults by playing well","wrote letters to his critics","argued with umpires","refused to play","asked to be traded"],"He let his play be his answer."],
+ ["Which detail best supports the idea that Robinson's first season was successful?",["he won the first Rookie of the Year award","he played first base","he served in the Army","he attended UCLA","his number was later retired"],"Paragraph 4."],
+ ["Why do all major league players wear 42 on April 15?",["to honor Robinson's first game","because 42 is a lucky number","because Rickey asked them to","to celebrate the Dodgers","because the league ran out of numbers"],"April 15 was his first game, and 42 was his number."]
+ ]},
+{title:"Why leaves change color", kind:"Science",
+ text:["Every fall, many trees in cooler parts of the world turn brilliant shades of red, orange and yellow. It may seem as if the trees are painting their leaves, but many of these colors were there all along.",
+ "During spring and summer, leaves are filled with chlorophyll, the green chemical that plants use to turn sunlight into food. There is so much chlorophyll that its green covers up other colors in the leaf, including yellow and orange pigments called carotenoids, the same pigments that color carrots.",
+ "As days grow shorter and nights grow cooler, the tree begins to prepare for winter. It slowly stops making new chlorophyll, and the chlorophyll already in the leaves breaks down. As the green fades, the yellows and oranges that were hidden underneath finally show.",
+ "Reds and purples come from a different group of pigments called anthocyanins. Unlike carotenoids, these are made in the fall, especially when days are sunny and nights are cool but not freezing. That is why some autumns are especially colorful and others are dull.",
+ "Eventually, a layer of cells forms where each leaf's stem meets the branch. This layer cuts the leaf off from the tree, and the leaf falls. By dropping its leaves, the tree saves water and energy through the cold months, when there is too little sunlight to make much food."],
+ qs:[
+ ["The main idea of the passage is that fall leaf colors",["come from changes in leaf chemicals as winter nears","are caused by freezing temperatures","appear because trees are sick","are painted on by sunlight","are the same every year"],"The passage explains chlorophyll breaking down and pigments showing."],
+ ["According to the passage, yellow and orange colors",["are in the leaf all summer but hidden","are made only in the fall","come from anthocyanins","appear only after the leaf falls","are caused by rain"],"Paragraph 2: green covers up the carotenoids."],
+ ["Why does the author mention carrots?",["to give a familiar example of carotenoid color","to show what trees eat","to compare leaves to vegetables in size","to explain chlorophyll","to describe a fall recipe"],"Carrots share the same pigments."],
+ ["Based on the passage, which fall would likely have the brightest reds?",["one with sunny days and cool nights","one with cloudy days and freezing nights","one with very warm nights","one with no sunlight","one with heavy snow in September"],"Paragraph 4."],
+ ["Trees drop their leaves mainly to",["save water and energy in winter","make room for new chlorophyll","attract animals","show their colors","grow taller"],"The last paragraph."],
+ ["As used in paragraph 4, \"dull\" most nearly means",["not bright","boring to read","not sharp","slow to learn","quiet"],"A dull autumn has fewer bright colors."]
+ ]},
+{title:"The red bicycle", kind:"Fiction",
+ text:["The bicycle had been in Grandpa's garage for as long as Theo could remember, leaning against the wall under a dusty tarp. Its red paint had faded to the color of an old brick, and both tires were flat.",
+ "\"It was mine when I was your age,\" Grandpa said, pulling the tarp away. \"I think it has one more summer in it, if you're willing to do the work.\"",
+ "Theo was not sure he was willing. His friends had new bikes with shiny gears, and this one looked like it belonged in a museum. But Grandpa was already laying out tools on the workbench: wrenches, a tire patch kit, a can of oil and a stiff wire brush.",
+ "They spent the first afternoon scrubbing rust off the chain. The second day they patched the tires and pumped them up, listening carefully for the hiss of a leak. On the third day Grandpa showed Theo how to adjust the brakes so that they gripped the wheel evenly. Theo's hands were black with grease, and his shoulders ached, but he noticed that he hadn't checked his phone once.",
+ "On the fourth morning, Theo rode the bicycle to the end of the street and back. The chain clicked softly, the brakes held, and the old frame felt steady beneath him. When he coasted into the driveway, Grandpa was standing in the doorway with his arms crossed, trying not to smile.",
+ "\"Well?\" Grandpa asked.",
+ "\"One more summer,\" Theo said. \"At least.\""],
+ qs:[
+ ["The passage is mainly about",["a boy who comes to value an old bike by fixing it with his grandfather","a boy who buys a new bike","a grandfather who sells his bicycle","a bike race between friends","a boy who loses his phone"],"Theo doubts the bike, works on it and ends up proud of it."],
+ ["At first, Theo thinks the bicycle is",["old fashioned and unappealing","valuable and rare","too small for him","faster than his friends' bikes","brand new"],"He thinks it looks like it belongs in a museum."],
+ ["The detail that Theo \"hadn't checked his phone once\" suggests that he",["became absorbed in the work","lost his phone","was not allowed to use it","was waiting for a call","was bored"],"He was too busy to think about it."],
+ ["Grandpa \"trying not to smile\" shows that he is",["pleased but hiding it","angry","worried about Theo","confused","tired"],"He is happy the bike works."],
+ ["Theo's final words, \"At least,\" show that he",["now thinks the bike will last a long time","wants a new bike","is unsure the bike works","is joking about the work","plans to sell the bike"],"He agrees with Grandpa and goes further."],
+ ["The events in paragraph 4 are organized",["in the order they happened, day by day","from most to least important","as a list of reasons","as a comparison","from the end to the beginning"],"First, second, third day."]
+ ]},
+{title:"From trading to money", kind:"Social studies",
+ text:["Long before coins and paper bills existed, people traded goods directly. A farmer with extra grain might trade it to a potter for a jar. This system, called barter, worked well in small communities, but it had serious problems.",
+ "The biggest problem was that both people had to want what the other had at the same moment. If the potter did not need grain, the farmer was out of luck. It was also hard to agree on value. How many jars is a cow worth? And some goods, like fish or fruit, spoiled before they could be traded.",
+ "To solve these problems, many societies began using a common item that everyone agreed had value. Over the centuries, people used shells, salt, cattle, beads and metals as money. Metals worked especially well because they lasted a long time, could be divided into smaller pieces and were easy to carry.",
+ "Eventually, governments began making coins with a fixed weight and a stamp to show they were real. Later, paper money appeared, first in China, because it was even lighter to carry than coins.",
+ "Today, much of our money is not physical at all. When someone pays with a card or a phone, numbers simply move from one account to another. Yet the idea behind it is the same one the farmer and the potter needed: a shared, trusted way to measure and exchange value."],
+ qs:[
+ ["The passage mainly explains",["why money developed and how it changed","how to start a farm","why barter is still the best system","how coins are made today","the history of China"],"It moves from barter to modern payment."],
+ ["According to the passage, one problem with barter was that",["both traders had to want each other's goods at the same time","there were too many coins","metal was too heavy","governments controlled it","people could only trade in cities"],"Paragraph 2."],
+ ["Metals worked well as money because they",["lasted, could be divided and were easy to carry","were the only shiny objects","spoiled quickly","were printed by governments","were lighter than paper"],"Paragraph 3."],
+ ["The author mentions fish and fruit to show that",["some goods could not be stored for long","people preferred food to money","barter only used food","fish were used as coins","fruit was very valuable"],"They spoiled before they could be traded."],
+ ["Which idea from the last paragraph connects modern payment to barter?",["both need a trusted way to exchange value","both use paper","both require a farmer","both happen only in person","both were invented in China"],"The final sentence."],
+ ["As used in paragraph 4, \"fixed\" most nearly means",["set and unchanging","repaired","attached","prepared","stuck"],"A coin had a set weight."]
+ ]},
+{title:"The waggle dance", kind:"Science",
+ text:["When a honeybee finds a field of flowers full of nectar, it does something remarkable: it returns to the hive and tells the other bees where to go. It does this not with sounds but with a dance.",
+ "The Austrian scientist Karl von Frisch spent years watching bees in glass-walled hives to decode this behavior. He found that a bee that has found food far from the hive performs a \"waggle dance\" on the honeycomb. The bee runs forward in a straight line while shaking its body from side to side, then circles back and repeats the run again and again.",
+ "The direction of the straight run tells the other bees which way to fly. Inside the dark hive, straight up on the honeycomb stands for the direction of the sun. If the bee waggles straight up, the food is toward the sun. If it waggles at an angle to the right of straight up, the food is at that same angle to the right of the sun.",
+ "The length of the waggle run tells the distance. The longer the bee waggles, the farther away the flowers are.",
+ "Von Frisch's discoveries were doubted at first, since many scientists did not believe an insect could share such exact information. Later experiments confirmed his findings, and in 1973 he shared the Nobel Prize for his work on animal behavior."],
+ qs:[
+ ["The passage is mainly about",["how honeybees share the location of food","how honey is made","the life of the sun","why bees sting","how to build a beehive"],"Each paragraph explains part of the dance."],
+ ["According to the passage, the direction of the waggle run shows",["which way to fly compared to the sun","how much nectar there is","how far away the food is","which bee found the food","what kind of flower it is"],"Paragraph 3."],
+ ["If a bee does a very long waggle run, the food is probably",["far from the hive","very close to the hive","directly toward the sun","inside the hive","already gone"],"Paragraph 4: longer means farther."],
+ ["Von Frisch used glass-walled hives most likely so that he could",["watch the bees inside","keep the bees warm","stop the bees from leaving","make more honey","attract more flowers"],"He needed to observe the dance."],
+ ["The last paragraph suggests that von Frisch's ideas",["were at first doubted but later proven","were never accepted","were stolen by other scientists","were about birds, not bees","won no awards"],"Doubted at first, then confirmed."],
+ ["As used in paragraph 2, \"decode\" most nearly means",["figure out the meaning of","destroy","write in secret","copy","ignore"],"He worked out what the dance meant."]
+ ]},
+{title:"Let students sleep", kind:"Opinion",
+ text:["Every school morning, millions of teenagers drag themselves out of bed while it is still dark. Many arrive at class tired, and some fall asleep at their desks. Schools should start later, and the reasons are clear.",
+ "First, teenagers' bodies work on a different schedule from adults'. During the teen years, the body's internal clock shifts, so most teenagers do not feel sleepy until about 11 p.m. Doctors recommend that teenagers get eight to ten hours of sleep each night. A student who falls asleep at 11 and must wake at 6 simply cannot get enough.",
+ "Second, tired students do not learn well. Sleep helps the brain store what it learned during the day. Students who sleep more tend to pay better attention, remember more and are in better moods. Some schools that moved their start times later have reported better attendance and fewer students late to class.",
+ "Some people argue that later start times would push sports practices and after-school jobs into the evening. This is a real concern, but schedules can be adjusted. A practice that ends at 6:30 instead of 5:30 is a small price to pay for students who are healthier and more alert all day.",
+ "Schools exist to help students learn. Starting the day at an hour when students are actually awake is one of the simplest ways to do that."],
+ qs:[
+ ["The author's main purpose is to",["persuade readers that schools should start later","explain how sports practices work","describe a typical school day","tell a story about a tired student","compare adults and teenagers' diets"],"Paragraph 1 states the opinion and the rest supports it."],
+ ["According to the passage, most teenagers do not feel sleepy until about",["11 p.m.","9 p.m.","6 a.m.","midnight","8 p.m."],"Paragraph 2."],
+ ["The author includes the example of sleeping from 11 to 6 to show that",["early start times make it hard to get enough sleep","teenagers stay up too late on purpose","adults need more sleep than teenagers","school should start at 6 a.m.","sleep doesn't affect learning"],"That's only 7 hours, below the 8 to 10 recommended."],
+ ["In paragraph 4, the author",["answers an argument against the idea","changes his or her mind","gives up on the argument","describes a science experiment","tells a personal story"],"It raises a concern and responds to it."],
+ ["Which sentence best summarizes the evidence in paragraph 3?",["well-rested students learn and behave better","sports are bad for students","attendance does not matter","students learn best at night","schools should be shorter"],"Attention, memory, mood and attendance improve."],
+ ["The author's tone is best described as",["confident and persuasive","angry and bitter","uncertain","humorous","neutral"],"\"The reasons are clear\" and a firm conclusion."]
+ ]}
+];
+
+</script>
+<script>
+// Retry versions. In every question here the first choice is the right answer: the page shuffles the choices.
+
+// Two more versions of each day's two analogies, testing the same word: [[stem, choices], [stem, choices]]
+window.ANALOGY_ALTS = [
+[[["Plentiful is to abundant as",["weak is to feeble","rich is to poor","small is to huge","fast is to slow","kind is to cruel"]],
+  ["Scarce is to abundant as",["few is to many","big is to large","quick is to fast","soft is to gentle","old is to aged"]]],
+ [["Hardworking is to diligent as",["honest is to candid","lazy is to busy","weak is to strong","rich is to meager","slow is to quick"]],
+  ["Lazy is to diligent as",["careless is to careful","tired is to sleepy","angry is to mad","loud is to noisy","sad is to unhappy"]]]],
+[[["Joyful is to elated as",["unfriendly is to hostile","friendly is to hostile","clear is to obscure","sad is to happy","old is to young"]],
+  ["Elated is to happy as",["furious is to angry","calm is to angry","warm is to cold","sad is to happy","tired is to awake"]]],
+ [["Lucid is to confusing as",["obscure is to famous","kind is to benevolent","clear is to plain","dim is to dark","bright is to shiny"]],
+  ["Lucid is to clarity as",["humorous is to humor","silent is to noise","weak is to strength","poor is to wealth","dark is to light"]]]],
+[[["Tedious is to exciting as",["dull is to thrilling","long is to lengthy","slow is to sluggish","boring is to dull","tired is to sleepy"]],
+  ["Boring is to tedious as",["careful is to prudent","eager is to reluctant","dull is to vivid","brave is to wary","loud is to quiet"]]],
+ [["Cautious is to wary as",["unwilling is to reluctant","bright is to dull","eager is to unwilling","wise is to foolish","fast is to slow"]],
+  ["Wary is to trusting as",["reluctant is to eager","prudent is to sensible","vivid is to bright","tedious is to boring","cold is to icy"]]]],
+[[["Adhere is to stick as",["conceal is to hide","deter is to encourage","speak is to listen","run is to sit","give is to take"]],
+  ["Tape is to adhere as",["lock is to secure","key is to break","rope is to cut","coat is to chill","ladder is to fall"]]],
+ [["Noisy is to boisterous as",["famous is to eminent","hidden is to shown","loud is to silent","soft is to hard","fast is to slow"]],
+  ["Boisterous is to calm as",["eminent is to unknown","conceal is to hide","deter is to discourage","stick is to adhere","big is to large"]]]],
+[[["Arrogant is to haughty as",["fair is to impartial","friendly is to haughty","danger is to safety","weak is to strong","early is to late"]],
+  ["Haughty is to modest as",["gregarious is to shy","impartial is to fair","fortify is to strengthen","danger is to jeopardy","proud is to vain"]]],
+ [["Fortify is to weaken as",["build is to destroy","guard is to protect","lift is to raise","shut is to close","grow is to expand"]],
+  ["Strengthen is to fortify as",["mend is to repair","open is to shut","win is to lose","push is to pull","rise is to fall"]]]],
+[[["Novice is to beginner as",["expert is to master","student is to teacher","child is to parent","player is to coach","old is to new"]],
+  ["Novice is to experience as",["stranger is to familiarity","athlete is to strength","scholar is to knowledge","chef is to cooking","singer is to voice"]]],
+ [["Kindle is to fire as",["start is to engine","stop is to car","close is to door","end is to movie","break is to glass"]],
+  ["Kindle is to extinguish as",["light is to darken","burn is to blaze","start is to begin","grow is to expand","heat is to warm"]]]],
+[[["Calm is to placid as",["economical is to thrifty","calm is to angry","stormy is to placid","loud is to quiet","rich is to poor"]],
+  ["Placid is to stormy as",["thrifty is to wasteful","quarrel is to argue","examine is to scrutinize","refill is to replenish","calm is to still"]]],
+ [["Scrutinize is to glance as",["devour is to nibble","walk is to move","see is to look","eat is to dine","speak is to talk"]],
+  ["Examine is to scrutinize as",["refill is to replenish","argue is to agree","calm is to agitated","save is to waste","stop is to go"]]]],
+[[["Empty is to vacant as",["distant is to aloof","full is to vacant","dry is to wet","new is to old","near is to far"]],
+  ["Vacant is to full as",["ubiquitous is to rare","zealous is to enthusiastic","wither is to shrivel","empty is to hollow","big is to large"]]],
+ [["Wither is to bloom as",["shrink is to grow","dry is to parch","fade is to dim","fall is to drop","melt is to thaw"]],
+  ["Shrivel is to wither as",["shout is to yell","rise is to fall","open is to close","win is to lose","give is to take"]]]],
+[[["Infertile is to barren as",["inactive is to dormant","active is to dormant","fertile is to barren","rich is to poor","fast is to slow"]],
+  ["Barren is to lush as",["dormant is to lively","dry is to arid","quiet is to silent","wet is to damp","empty is to bare"]]],
+ [["Flourish is to wilt as",["succeed is to fail","grow is to bloom","rise is to climb","shine is to glow","win is to triumph"]],
+  ["Thrive is to flourish as",["escape is to elude","hide is to show","sleep is to wake","win is to lose","build is to destroy"]]]],
+[[["Exhausting is to grueling as",["impending is to imminent","relaxing is to grueling","near is to far","late is to early","hard is to soft"]],
+  ["Grueling is to tiring as",["freezing is to cold","warm is to hot","cool is to icy","sad is to miserable","happy is to joyful"]]],
+ [["Hinder is to help as",["obstruct is to assist","block is to stop","slow is to delay","stop is to halt","trap is to catch"]],
+  ["Obstruct is to hinder as",["aid is to help","help is to hurt","push is to pull","open is to close","give is to take"]]]],
+[[["Extravagant is to lavish as",["spiteful is to malicious","plain is to ornate","careful is to negligent","cheap is to costly","clear is to confusing"]],
+  ["Lavish is to simple as",["ornate is to plain","malicious is to spiteful","negligent is to careless","perplex is to confuse","fancy is to decorated"]]],
+ [["Careless is to negligent as",["confuse is to perplex","careful is to negligent","kind is to malicious","plain is to ornate","cheap is to lavish"]],
+  ["Negligent is to careful as",["malicious is to kind","ornate is to decorated","lavish is to extravagant","perplex is to confuse","sad is to gloomy"]]]],
+[[["Quench is to thirst as",["cure is to illness","cause is to illness","grow is to plant","build is to house","start is to race"]],
+  ["Quench is to fire as",["erase is to mark","light is to candle","fuel is to engine","fan is to flame","spark is to blaze"]]],
+ [["Shy is to timid as",["stiff is to rigid","bold is to timid","happy is to sullen","flexible is to rigid","divided is to unanimous"]],
+  ["Timid is to courage as",["sullen is to cheer","rigid is to stiffness","unanimous is to agreement","brave is to courage","tall is to height"]]]],
+[[["Brave is to valiant as",["brief is to concise","weak is to valiant","fast is to slow","friend is to adversary","praise is to berate"]],
+  ["Valiant is to fearful as",["concise is to wordy","adversary is to opponent","berate is to scold","wane is to fade","brave is to bold"]]],
+ [["Wane is to grow as",["fade is to brighten","shrink is to lessen","drop is to fall","sink is to dip","dim is to darken"]],
+  ["Fade is to wane as",["scold is to berate","praise is to berate","enemy is to friend","long is to concise","win is to lose"]]]],
+[[["Excavate is to bury as",["dig is to fill","find is to discover","open is to unlock","pull is to tug","lift is to raise"]],
+  ["Dig is to excavate as",["use up is to deplete","fill is to deplete","trust is to doubt","proud is to humble","steady is to fickle"]]],
+ [["Changeable is to fickle as",["naive is to gullible","steady is to fickle","proud is to humble","fill is to deplete","bury is to excavate"]],
+  ["Fickle is to steady as",["gullible is to suspicious","humble is to modest","deplete is to use up","excavate is to dig","small is to tiny"]]]],
+[[["Jest is to joke as",["talent is to knack","high is to low","serious is to funny","ordinary is to special","avoidable is to inevitable"]],
+  ["Jest is to comedian as",["melody is to composer","brush is to painter","stage is to actor","ball is to player","oven is to baker"]]],
+ [["Ordinary is to mediocre as",["high is to lofty","low is to lofty","talent is to weakness","certain is to doubtful","joke is to fact"]],
+  ["Mediocre is to outstanding as",["average is to superb","good is to fine","fair is to okay","poor is to bad","plain is to simple"]]]],
+[[["Agile is to nimble as",["sturdy is to robust","dirty is to pristine","exclude is to include","weak is to robust","modern is to quaint"]],
+  ["Nimble is to acrobat as",["strong is to weightlifter","slow is to sprinter","quiet is to drummer","short is to giant","clumsy is to gymnast"]]],
+ [["Exclude is to omit as",["spotless is to pristine","include is to omit","clumsy is to nimble","weak is to robust","new is to quaint"]],
+  ["Omit is to add as",["skip is to attend","leave is to depart","cut is to trim","drop is to fall","miss is to lose"]]]],
+[[["Doubtful is to skeptical as",["persistent is to tenacious","rural is to urban","believing is to skeptical","weak is to strong","short is to tall"]],
+  ["Skeptical is to trusting as",["urban is to rural","versatile is to adaptable","wholesome is to healthy","tenacious is to persistent","city is to metropolitan"]]],
+ [["Urban is to rural as",["city is to farm","town is to village","street is to road","car is to truck","house is to home"]],
+  ["Metropolitan is to urban as",["healthy is to wholesome","rural is to urban","doubtful is to trusting","weak is to tenacious","narrow is to versatile"]]]],
+[[["Anxious is to apprehensive as",["obedient is to docile","calm is to apprehensive","wild is to docile","error is to success","force is to coax"]],
+  ["Apprehensive is to confident as",["docile is to unruly","coax is to persuade","endure is to withstand","blunder is to mistake","tired is to sleepy"]]],
+ [["Blunder is to success as",["failure is to victory","error is to mistake","goal is to aim","plan is to idea","try is to attempt"]],
+  ["Mistake is to blunder as",["persuade is to coax","persuade is to force","wild is to docile","give up is to endure","calm is to anxious"]]]],
+[[["Flashy is to gaudy as",["stockpile is to hoard","plain is to gaudy","share is to hoard","dark is to illuminate","pull is to shove"]],
+  ["Gaudy is to tasteful as",["loud is to quiet","bright is to shiny","fancy is to ornate","colorful is to vivid","rich is to wealthy"]]],
+ [["Illuminate is to darken as",["reveal is to hide","shine is to glow","light is to brighten","show is to display","see is to view"]],
+  ["Lamp is to illuminate as",["fan is to cool","oven is to freeze","pen is to erase","fork is to boil","bed is to wake"]]]],
+[[["Nocturnal is to night as",["yearly is to year","weekly is to month","hourly is to minute","monthly is to day","daily is to week"]],
+  ["Nighttime is to nocturnal as",["thorough is to meticulous","careless is to meticulous","shallow is to profound","leave is to linger","listener is to orator"]]],
+ [["Orator is to speaking as",["sculptor is to carving","listener is to speaking","reader is to writing","student is to teaching","fan is to playing"]],
+  ["Speaker is to orator as",["deep is to profound","shallow is to profound","careless is to meticulous","leave is to linger","day is to nocturnal"]]]],
+[[["Disprove is to refute as",["confirm is to verify","deny is to verify","need is to superfluous","rude is to tactful","have is to yearn"]],
+  ["Refute is to support as",["deny is to admit","check is to verify","want is to yearn","kind is to tactful","extra is to superfluous"]]],
+ [["Diplomatic is to tactful as",["unnecessary is to superfluous","rude is to tactful","necessary is to superfluous","deny is to verify","prove is to refute"]],
+  ["Tactful is to blunt as",["polite is to rude","kind is to caring","calm is to quiet","quick is to fast","brave is to bold"]]]]
+];
+
+// Five extra questions for each reading passage, in the same order as READING: [question, choices, explanation]
+window.READING_BANK = [
+[["Nora counts her steps on the way to the piano because",["her teacher suggested it to help her stay calm","she is lost","the stage is very long","she is late","she wants to impress the audience"],"Paragraph 1 says her teacher told her to."],
+ ["What problem does Nora notice at the start of her piece?",["she plays the first notes too fast","she forgets the music","the piano is out of tune","she plays the wrong song","the audience is talking"],"Paragraph 2: the first notes came out too fast."],
+ ["The \"pause that seemed to last forever\" shows that Nora",["is anxious to know how the audience reacted","has forgotten the ending","is angry at the audience","wants to play again","is bored"],"Time feels slow while she waits for applause."],
+ ["Which word best describes Nora by the end of the story?",["relieved","furious","confused","lonely","jealous"],"She finished, bowed and sits with her mother."],
+ ["The story's main lesson is that",["pushing past a mistake matters more than being perfect","music is too hard for children","teachers are always right","audiences never notice anything","practice is a waste of time"],"Nora keeps going and the mistake turns out small."]],
+[["How quickly can an octopus change color, according to the passage?",["in less than a second","in about an hour","only overnight","in about ten minutes","only when it sleeps"],"Paragraph 1."],
+ ["What is inside each chromatophore?",["colored pigment","seawater","a tiny eye","a nerve ending","air"],"Paragraph 2: a sac of colored pigment."],
+ ["Which colors come from cells that reflect light rather than from chromatophores?",["shimmering blues and greens","red and yellow","brown and black","only black","dark brown"],"Paragraph 3."],
+ ["Which of these is NOT a reason the passage gives for octopus color change?",["keeping warm in cold water","hiding from predators","startling an attacker","hunting","meeting another octopus"],"Warmth is never mentioned."],
+ ["Why does the author call octopus colorblindness \"puzzling\"?",["it is hard to see how a colorblind animal matches colors so well","colorblind animals cannot hide","scientists don't believe octopuses can see","octopuses have no eyes","color has nothing to do with camouflage"],"Paragraph 5."]],
+[["According to the passage, the canal connected",["the Hudson River at Albany with Lake Erie at Buffalo","New York City with Boston","Lake Erie with the Atlantic Ocean at Boston","Syracuse with Rochester only","the Midwest with Canada"],"Paragraph 2."],
+ ["In what year did the Erie Canal open?",["1825","1817","1800","1850","1900"],"Paragraph 4."],
+ ["How was most of the digging done?",["by hand, with shovels, picks and horses","with steam engines","with dynamite only","by machines from Europe","by the army"],"Paragraph 3."],
+ ["The passage suggests the canal helped New York City mainly by",["bringing more trade through its port","making it the state capital","building its first railroad","giving it a new governor","ending farming nearby"],"It became the busiest port in the country."],
+ ["How is the canal mostly used today, according to the passage?",["by pleasure boats, bicycles and hikers","by large cargo ships","as a highway","for drinking water","it is no longer there"],"The last paragraph."]],
+[["Which line shows that it is early morning before people are out?",["\"Soon the plows will come with their yellow light\"","\"Overnight the town forgot its name\"","\"the fence has lost its pickets in the drifts\"","\"to the place where summer's garden slept\"","\"The mailbox wears a cap of white\""],"The plows haven't come yet, so the day hasn't started."],
+ ["\"The mailbox wears a cap of white\" is an example of",["giving a human quality to an object","a rhyme","a question","an exaggerated number","a list"],"A mailbox can't really wear a cap."],
+ ["Where is the speaker's brother during the poem?",["inside, looking out a window","outside in the snow","on the school bus","in the garden","at the store"],"He presses his nose to the glass."],
+ ["The phrase \"where summer's garden slept\" suggests the garden is",["resting under the snow until summer","being dug up","growing flowers now","covered in leaves","gone forever"],"Sleeping means resting, not gone."],
+ ["Why does the speaker say \"we hold still with it, and wait\"?",["they want to enjoy the quiet before the busy day","they are stuck in the snow","they are afraid of the plows","they missed the bus","they are sick"],"The still world matches their mood."]],
+[["Which team did Jackie Robinson join in 1947?",["the Brooklyn Dodgers","the Kansas City Monarchs","the UCLA Bruins","the New York Yankees","the Boston Red Sox"],"Paragraph 1."],
+ ["What position did Robinson play in his first game?",["first base","pitcher","catcher","shortstop","center field"],"Paragraph 1."],
+ ["Robinson won the National League Most Valuable Player award",["two years after his first season","in his first season","before joining the Dodgers","in 1997","in college"],"Paragraph 4."],
+ ["Which word best describes Robinson as shown in paragraph 3?",["disciplined","careless","shy","boastful","lazy"],"He kept his promise not to fight back."],
+ ["What happened in 1997?",["his number 42 was retired for every team","he joined the Dodgers","he won Rookie of the Year","he played at UCLA","he joined the Army"],"The last paragraph."]],
+[["What does chlorophyll do for a plant?",["helps turn sunlight into food","makes leaves fall","colors carrots orange","protects the tree from cold","makes red pigment"],"Paragraph 2."],
+ ["What makes the tree stop producing chlorophyll?",["shorter days and cooler nights","more rain","hotter weather","insects","strong winds"],"Paragraph 3."],
+ ["How are anthocyanins different from carotenoids?",["anthocyanins are made in the fall","anthocyanins are always in the leaf","anthocyanins are green","anthocyanins make leaves fall","anthocyanins are found in carrots"],"Paragraph 4."],
+ ["What causes a leaf to finally fall?",["a layer of cells that cuts it off from the branch","strong winds only","animals eating the stem","too much chlorophyll","freezing rain"],"The last paragraph."],
+ ["The first paragraph says it \"may seem as if the trees are painting their leaves\" to",["introduce a common but wrong idea","prove trees use paint","describe spring","compare trees to artists in a museum","explain chlorophyll"],"The passage then explains the colors were there all along."]],
+[["How long had the bicycle been in the garage?",["as long as Theo could remember","one week","since that morning","a few days","one year"],"Paragraph 1."],
+ ["What did Theo and Grandpa do on the second day?",["patched and pumped up the tires","scrubbed rust off the chain","adjusted the brakes","painted the frame","rode to the park"],"Paragraph 4."],
+ ["Why is Theo unsure at first about fixing the bike?",["his friends have newer, shinier bikes","he doesn't know how to ride","Grandpa is too busy","the tools are missing","it is raining"],"Paragraph 3."],
+ ["What does Grandpa mean by \"one more summer in it\"?",["the bike can still be used for another season","the bike is only for summer","they will finish it next summer","summer is almost over","he wants to sell it in summer"],"He thinks it can work for one more season."],
+ ["Theo's aching shoulders and greasy hands show that",["the repair took real effort","he fell off the bike","he hurt himself badly","Grandpa did all the work","he was playing a game"],"Paragraph 4."]],
+[["What did the farmer offer the potter in the example of barter?",["grain","a cow","coins","fish","a jar"],"Paragraph 1."],
+ ["Which of these does the passage list as something used as money?",["salt","sand","leaves","water","glass"],"Paragraph 3 lists shells, salt, cattle, beads and metals."],
+ ["Why did governments stamp coins?",["to show they were real","to make them heavier","to make them shine","to show the owner's name","to make them easier to break"],"Paragraph 4."],
+ ["According to the passage, where did paper money first appear?",["China","Greece","Egypt","Rome","England"],"Paragraph 4."],
+ ["The question \"How many jars is a cow worth?\" shows that in barter",["it was hard to agree on value","cows were worth nothing","jars were the main money","people never traded animals","prices were set by law"],"Paragraph 2."]],
+[["Where did von Frisch watch the bees?",["in glass-walled hives","in a field of flowers","in a museum","in a dark cave","in a laboratory jar"],"Paragraph 2."],
+ ["During the waggle run, the bee",["runs in a straight line while shaking its body","flies in circles above the hive","buzzes loudly","stays perfectly still","touches every other bee"],"Paragraph 2."],
+ ["Inside the hive, straight up on the honeycomb stands for",["the direction of the sun","the distance to the food","the queen bee","the ground","the hive entrance"],"Paragraph 3."],
+ ["If a bee waggles at an angle to the right of straight up, the food is",["at that angle to the right of the sun","directly away from the sun","very close to the hive","straight below the hive","to the left of the sun"],"Paragraph 3."],
+ ["What does the passage say bees use instead of sounds to share information?",["a dance","smells only","colors","sounds","flashing lights"],"Paragraph 1."]],
+[["How many hours of sleep do doctors recommend for teenagers, according to the passage?",["eight to ten","five to six","six to seven","eleven to twelve","four"],"Paragraph 2."],
+ ["According to the passage, sleep helps the brain",["store what it learned","grow taller","stay awake","forget bad days","digest food"],"Paragraph 3."],
+ ["What results have some schools reported after starting later?",["better attendance and fewer late students","more homework","longer summer breaks","fewer sports teams","lower grades"],"Paragraph 3."],
+ ["Which concern about later start times does the author mention?",["sports practices and jobs moving into the evening","students sleeping too much","teachers quitting","buses costing more","schools closing in winter"],"Paragraph 4."],
+ ["How does the author respond to that concern?",["schedules can be adjusted and the benefit is worth it","it is a reason to keep early start times","sports should be cancelled","students should quit their jobs","the author ignores it"],"Paragraph 4."]]
+];
+
+</script>
+<script>
+// Paste the web app URL from Google Apps Script between the quotes, then save and upload this file.
+window.SHEET_URL = 'https://script.google.com/macros/s/AKfycbyPTGpwqRDtnlq8T5vIsQnK5XunoiWc-C4ZuO8S2PEbx60-eDnVsjzRENe35DsiUI1Q/exec';
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const W=window.WORDS||[],AN=window.ANALOGIES||[],M=window.MATH||[],R=window.READING||[];
+const NDAYS=21,KEY='ssat-daily-v1',L='ABCDE';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// words that are too close in meaning to be used as each other's wrong answers
+const NEAR=[['apprehensive','wary'],['aloof','timid'],['aloof','haughty'],['deter','hinder'],['tedious','grueling'],['robust','fortify'],['keen','zealous'],['hostile','malicious'],['docile','placid'],['thrifty','prudent'],['skeptical','wary'],['berate','quarrel'],['conceal','hoard'],['conceal','elude'],['wane','wither'],['meager','feeble'],['lavish','abundant'],['endure','fortify'],['humble','timid'],['sullen','lament'],['vivid','gaudy'],['diligent','meticulous'],['diligent','tenacious']];
+const near=new Set(NEAR.flatMap(([a,b])=>[a+'|'+b,b+'|'+a]));
+
+function rng(seed){let h=1779033703;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),3432918353),h=h<<13|h>>>19;return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+function shuffle(a,seed){const r=rng(seed),b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+// q: {id, text, choices:[...], a: index of right answer, why}
+function mixed(q){const order=shuffle(q.choices.map((_,i)=>i),q.id);return{...q,order}}
+
+function dayWords(d){return W.slice((d-1)*5,d*5)}
+function distractors(w,field,seed,skip=[]){
+ const pool=W.filter(x=>x!==w&&!near.has(w[0]+'|'+x[0])&&x[field]!==w[field]&&!skip.includes(x[field]));
+ const same=shuffle(pool.filter(x=>x[1]===w[1]),seed),other=shuffle(pool.filter(x=>x[1]!==w[1]),seed+'o');
+ return same.concat(other).slice(0,4).map(x=>x[field]);
+}
+function blankEx(w){const re=new RegExp('\\b'+w[0].replace(/e$/,'')+'[a-z]*','i');return re.test(w[4])?w[4].replace(re,'_____'):null}
+// each vocab question has 3 versions that test the same word
+function synVersions(w,sid){
+ const d0=distractors(w,3,'s'+w[0]),d1=distractors(w,3,'c'+w[0],d0);
+ return[
+  {id:sid,text:`Which word means most nearly the same as <b>${esc(w[0].toUpperCase())}</b>?`,choices:[w[3],...d0],a:0,why:`${w[0]} means ${w[2]}.`},
+  {id:sid+'v1',text:`"${esc(w[4])}"<br>In this sentence, <b>${esc(w[0])}</b> most nearly means`,choices:[w[3],...(d1.length===4?d1:distractors(w,3,'c'+w[0]))],a:0,why:`${w[0]} means ${w[2]}.`},
+  {id:sid+'v2',text:`Which word means "${esc(w[2])}"?`,choices:[w[0],...distractors(w,0,'w'+w[0])],a:0,why:`${w[0]} means ${w[2]}. Example: ${w[4]}`}];
+}
+function reviewVersions(w,sid){
+ const b=blankEx(w);
+ return[
+  {id:sid,text:`What does <b>${esc(w[0])}</b> mean?`,choices:[w[2],...distractors(w,2,'r'+w[0])],a:0,why:`Example: ${w[4]}`},
+  b?{id:sid+'v1',text:`Which word fits best in the blank? (Its ending may change.)<br>"${esc(b)}"`,choices:[w[0],...distractors(w,0,'b'+w[0])],a:0,why:`${w[0]} means ${w[2]}. The sentence: ${w[4]}`}
+   :{id:sid+'v1',text:`<b>${esc(w[0].toUpperCase())}</b> is closest in meaning to`,choices:[w[3],...distractors(w,3,'b'+w[0])],a:0,why:`${w[0]} means ${w[2]}.`},
+  {id:sid+'v2',text:`Choose the word most nearly the same as <b>${esc(w[0].toUpperCase())}</b>.`,choices:[w[3],...distractors(w,3,'t'+w[0])],a:0,why:`${w[0]} means ${w[2]}. Example: ${w[4]}`}];
+}
+const ANWHY='Make a sentence that links the first pair, then test each choice with the same sentence.';
+function pickVer(sid,vs){const v=Math.min(state.ver[sid]|0,vs.length-1);return{...mixed(vs[v]),sid,more:v<vs.length-1}}
+function vocabQs(d){
+ const qs=dayWords(d).map((w,i)=>pickVer(`d${d}s${i}`,synVersions(w,`d${d}s${i}`)));
+ (AN[d-1]||[]).forEach((a,i)=>{const sid=`d${d}a${i}`,alt=(window.ANALOGY_ALTS||[])[d-1]?.[i]||[];
+  const vs=[{id:sid,text:esc(a[0]),choices:a[1],a:a[2],why:ANWHY},...alt.map((x,k)=>({id:sid+'v'+(k+1),text:esc(x[0]),choices:x[1],a:0,why:ANWHY}))];
+  qs.push(pickVer(sid,vs))});
+ return qs;
+}
+function reviewQs(d){
+ if(d<2)return[];
+ const earlier=W.slice(0,(d-1)*5),recent=W.slice(Math.max(0,(d-3)*5),(d-1)*5);
+ const pick=[...shuffle(recent,'r'+d).slice(0,3)];
+ for(const w of shuffle(earlier,'o'+d))if(pick.length<5&&!pick.includes(w))pick.push(w);
+ return pick.map((w,i)=>pickVer(`d${d}r${i}`,reviewVersions(w,`d${d}r${i}`)));
+}
+function mainOf(d){return d%2?{kind:'math',data:M[(d-1)/2]}:{kind:'reading',data:R[d/2-1]}}
+function mainQs(d){const m=mainOf(d);if(!m.data)return[];
+ if(m.kind==='math')return m.data.probs.map((p,i)=>({...mixed({id:`d${d}m${i}`,text:esc(p[0]),choices:p[1],a:0,why:p[2]}),sid:`d${d}m${i}`,more:false}));
+ const bank=(window.READING_BANK||[])[d/2-1]||[],used=state.rb[d]|0;
+ return m.data.qs.map((p,i)=>{const sid=`d${d}m${i}`,v=state.ver[sid]|0;
+  const src=v>0&&bank[v-1]?bank[v-1]:p,id=v>0&&bank[v-1]?`d${d}b${v-1}`:sid;
+  return{...mixed({id,text:esc(src[0]),choices:src[1],a:0,why:src[2]}),sid,more:used<bank.length,bank:true}});}
+
+let state={done:{},picks:{},ver:{},rb:{}};
+let cur=1,showKey=false,db=null,ref=null,remote=false,loaded=false;
+
+function allQs(d){return[...vocabQs(d),...reviewQs(d),...mainQs(d)]}
+function tally(d){const qs=allQs(d);let n=0,r=0;for(const q of qs){const p=state.picks[q.id];if(p!=null){n++;if(p===q.a)r++}}return{n,r,total:qs.length}}
+
+function renderHeader(){
+ const done=Object.keys(state.done).length;
+ $('sDays').textContent=`${done}/${NDAYS}`;
+ $('sWords').textContent=Math.min(W.length,Object.keys(state.done).length*5);
+ let n=0,r=0;for(let d=1;d<=NDAYS;d++){const t=tally(d);n+=t.n;r+=t.r}
+ $('sAcc').textContent=n?Math.round(r/n*100)+'%':'–';
+ $('days').innerHTML=Array.from({length:NDAYS},(_,i)=>{const d=i+1,m=mainOf(d);return `<button data-d="${d}" class="${state.done[d]?'done':''}${d===cur?' cur':''}" aria-label="Day ${d}${state.done[d]?', done':''}">${d}<small>${m.kind==='math'?'Math':'Reading'}</small></button>`}).join('');
+}
+
+function qHTML(q,n){
+ const p=state.picks[q.id];
+ const btns=q.order.map((ci,pos)=>{let cls='';if(p!=null){if(ci===q.a)cls='right';else if(ci===p)cls='wrong'}else if(showKey&&ci===q.a)cls='k';
+  return `<button data-q="${q.id}" data-s="${q.sid}" data-c="${ci}" class="${cls}"${p!=null?' disabled':''}><span>${L[pos]}</span>${esc(q.choices[ci])}</button>`}).join('');
+ let why=p==null?'':`<p class="why ${p===q.a?'r':'x'}">${p===q.a?'Right.':'Not quite. The answer is '+L[q.order.indexOf(q.a)]+'.'} ${esc(q.why)}</p>`;
+ if(p!=null&&p!==q.a){
+  if(q.more)why+=`<button class="ghost retry" data-retry="${q.sid}">${q.bank?'Try a new question on this passage':'Try again with a new version'}</button>`;
+  else if(!/m\d+$/.test(q.sid)||q.bank)why+=`<p class="muted" style="margin:6px 0 0">${q.bank?'No more extra questions for this passage. Reread the part the explanation points to.':'That was the last version. Go back over the word card and try it again tomorrow.'}</p>`;
+ }
+ return `<div class="q" id="q-${q.sid}"><p><b>${n}.</b>${q.text}</p><div class="ch">${btns}</div>${why}</div>`;
+}
+
+function renderDay(){
+ const d=cur,ws=dayWords(d),m=mainOf(d),vq=vocabQs(d),rq=reviewQs(d),mq=mainQs(d);
+ const mainTitle=m.kind==='math'?`Math: ${esc(m.data.title)}`:`Reading: ${esc(m.data.title)}`;
+ let n=0;
+ const plan=[['#new','New words','10 min'],['#practice','Word practice','10 min'],...(rq.length?[['#review','Review','5 min']]:[]),['#main',m.kind==='math'?'Math lesson and problems':'Reading passage','30 min'],['#finish','Check and finish','5 min']];
+ let h=`<section><div class="w"><h2>Day ${d}: 5 new words and ${m.kind==='math'?'math':'reading'}</h2>
+ <div class="plan">${plan.map(p=>`<a href="${p[0]}"><b>${p[1]}</b><span>${p[2]}</span></a>`).join('')}</div>
+ <div class="tools" style="margin-top:12px"><button class="ghost" id="keyBtn">${showKey?'Hide':'Show'} answer key</button>${state.done[d]?'<span class="muted">This day is done. Pick another day above.</span>':''}</div></div></section>`;
+ h+=`<section id="new"><div class="w"><h2>New words</h2><p class="muted">Read each word out loud, then write your own sentence with it in a notebook.</p><div class="words">${ws.map(w=>`<div class="word"><h3>${esc(w[0])}</h3><em>${esc(w[1])}</em><p>${esc(w[2])}</p><p class="ex">${esc(w[4])}</p></div>`).join('')}</div></div></section>`;
+ h+=`<section id="practice"><div class="w"><h2>Word practice</h2><p class="muted">Five synonyms, then two analogies. For analogies, make a sentence that links the first pair, like "a match is used to kindle a fire". Missed one? Press Try again for a new version that tests the same word, up to 3 versions each.</p>${vq.map(q=>qHTML(q,++n)).join('')}</div></section>`;
+ if(rq.length)h+=`<section id="review"><div class="w"><h2>Review earlier words</h2>${rq.map(q=>qHTML(q,++n)).join('')}</div></section>`;
+ if(m.kind==='math'){
+  h+=`<section id="main"><div class="w"><span class="tag">Math</span><h2>${esc(m.data.title)}</h2><div class="lesson"><div class="box"><h3>What to know</h3><ul>${m.data.lesson.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="box"><h3>Worked example</h3><p style="margin:0 0 6px;font-weight:600">${esc(m.data.example[0])}</p>${m.data.example.slice(1).map(x=>`<p style="margin:4px 0">${esc(x)}</p>`).join('')}</div></div>
+  <p class="muted">No calculator. Show your work on paper. About 2 minutes a problem today, since you're learning. On the real test you'll have about 70 seconds.</p>${mq.map(q=>qHTML(q,++n)).join('')}
+  <div class="box"><h3>To finish the hour</h3><p style="margin:0">Redo every problem you missed on paper without looking at the explanation. Write each missed topic in an error log.</p></div></div></section>`;
+ } else {
+  h+=`<section id="main"><div class="w"><span class="tag">Reading · ${esc(m.data.kind)}</span><h2>${esc(m.data.title)}</h2><p class="muted">Read once, writing a few words beside each paragraph about its point. Then answer from the text, not from what you already know. Aim for 12 minutes. Missed one? Press the button under it for a new question on the same passage. Each passage has 5 extra.</p>
+  <div class="passage${m.data.kind==='Poetry'?' poem':''}">${m.data.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div>${mq.map(q=>qHTML(q,++n)).join('')}
+  <div class="box"><h3>To finish the hour</h3><p style="margin:0">Write a 3 sentence summary of the passage. Then read a book of your choice for 15 minutes and write down 3 words you don't know with their meanings.</p></div></div></section>`;
+ }
+ const t=tally(d);
+ h+=`<section id="finish"><div class="w"><h2>Check and finish</h2><div class="score"><div><b>${t.r}/${t.total}</b>right today</div><div><b>${t.n}/${t.total}</b>answered</div></div>
+ <div class="tools"><button id="doneBtn">Mark day done</button><button class="ghost" id="resetBtn">Clear my answers for this day</button></div></div></section>`;
+ $('day').innerHTML=h;
+ const dn=$('doneBtn');if(dn)dn.textContent=state.done[d]?`Mark day ${d} not done`:`Mark day ${d} done`;
+ document.body.classList.toggle('key',showKey);
+}
+
+function render(){renderHeader();renderDay()}
+
+let tmr=null;
+function save(){clearTimeout(tmr);tmr=setTimeout(()=>{local(JSON.parse(JSON.stringify(state)))},300)}
+function local(p){try{localStorage.setItem(KEY,JSON.stringify(p))}catch(e){}}
+function merge(d){return{done:{...(d?.done||{})},picks:{...(d?.picks||{})},ver:{...(d?.ver||{})},rb:{...(d?.rb||{})}}}
+function firstOpen(){for(let d=1;d<=NDAYS;d++)if(!state.done[d])return d;return NDAYS}
+
+$('days').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;cur=+b.dataset.d;render();window.scrollTo({top:$('day').offsetTop-8})});
+$('day').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const keep=sid=>{const box=$('q-'+sid),y=box?box.getBoundingClientRect().top:0;render();const nb=$('q-'+sid);if(nb&&box)window.scrollBy(0,nb.getBoundingClientRect().top-y);save()};
+ if(b.dataset.q){if(state.picks[b.dataset.q]!=null)return;state.picks[b.dataset.q]=+b.dataset.c;logAnswer(b.dataset.q,+b.dataset.c);keep(b.dataset.s);return}
+ if(b.dataset.retry){const sid=b.dataset.retry;
+  if(/m\d+$/.test(sid)){const k=state.rb[cur]|0,bank=(window.READING_BANK||[])[cur/2-1]||[];if(k>=bank.length)return;state.rb[cur]=k+1;state.ver[sid]=k+1}
+  else state.ver[sid]=Math.min(2,(state.ver[sid]|0)+1);
+  keep(sid);return}
+ if(b.id==='keyBtn'){showKey=!showKey;renderDay();return}
+ if(b.id==='doneBtn'){if(state.done[cur])delete state.done[cur];else{state.done[cur]=new Date().toLocaleDateString();const t=tally(cur);send({day:cur,section:'Day finished',question:'',version:'',result:`${t.r} right of ${t.total}`,answer:'',correctAnswer:''})}render();save();return}
+ if(b.id==='resetBtn'){const re=new RegExp('^d'+cur+'[a-z]');for(const k of Object.keys(state.picks))if(re.test(k))delete state.picks[k];for(const k of Object.keys(state.ver))if(re.test(k))delete state.ver[k];delete state.rb[cur];render();save()}
+});
+
+const boot=h=>{if(h&&h.cur)cur=h.cur;if(h&&h.showKey)showKey=true;render()};
+try{const s=localStorage.getItem(KEY);if(s)state=merge(JSON.parse(s))}catch(e){}
+cur=firstOpen();
+boot({});
+
+// Sending answers to the Google Sheet. Rows wait in this browser until they are sent.
+const QKEY='ssat-daily-outbox',DKEY='ssat-daily-device';
+let device='';try{device=localStorage.getItem(DKEY)||'';if(!device){device=Math.random().toString(36).slice(2,8);localStorage.setItem(DKEY,device)}}catch(e){}
+let outbox=[];try{outbox=JSON.parse(localStorage.getItem(QKEY)||'[]')}catch(e){}
+function sectionOf(id){if(/s\d/.test(id))return'Synonym';if(/a\d/.test(id))return'Analogy';if(/r\d/.test(id))return'Review';if(/b\d/.test(id))return'Reading (extra)';return cur%2?'Math':'Reading'}
+function logAnswer(id,c){const q=allQs(cur).find(x=>x.id===id);if(!q)return;
+ const v=/v(\d)$/.exec(id);send({day:cur,section:sectionOf(id),question:q.text.replace(/<br>/g,' ').replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim().slice(0,200),version:v?+v[1]+1:1,result:c===q.a?'right':'wrong',answer:q.choices[c],correctAnswer:q.choices[q.a]})}
+function send(row){row.time=new Date().toLocaleString();row.device=device;outbox.push(row);flush()}
+let sending=false;
+async function flush(){
+ try{localStorage.setItem(QKEY,JSON.stringify(outbox))}catch(e){}
+ if(!window.SHEET_URL){$('status').textContent='Progress is saved in this browser.';return}
+ if(sending||!outbox.length){if(!outbox.length)$('status').textContent='Progress is saved and sent.';return}
+ sending=true;const batch=outbox.slice(0,50);
+ try{await fetch(window.SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(batch)});
+  outbox=outbox.slice(batch.length);try{localStorage.setItem(QKEY,JSON.stringify(outbox))}catch(e){}
+  $('status').textContent=outbox.length?'Sending answers…':'Progress is saved and sent.'}
+ catch(e){$('status').textContent='Saved in this browser. Answers will be sent when the internet is back.'}
+ sending=false;if(outbox.length&&navigator.onLine!==false)setTimeout(flush,600);
+}
+addEventListener('online',flush);
+flush();
+}
+</script>
+</body>
+</html>
